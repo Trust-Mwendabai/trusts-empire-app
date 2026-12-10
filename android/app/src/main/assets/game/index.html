@@ -173,6 +173,12 @@ button.back{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;
 .whero .simch{height:64px;width:100%;display:block;margin-top:6px}
 .credit{display:flex;gap:12px;align-items:center;justify-content:center;max-width:1000px;margin:18px auto 0;padding:18px 16px calc(96px + env(safe-area-inset-bottom));color:#6b6259;text-align:left}.credit .cl{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#dd5f27,#f0a04b);flex:none}.credit .cl svg{width:22px;height:22px;fill:#fff}.credit b{display:block;font-family:Archivo,Inter,sans-serif;color:var(--ink);font-size:15px}.credit small{font-size:13px}.credit strong{color:#c24b1a}.bycr{display:block;margin:-4px 0 6px;font-weight:600;color:#c24b1a}
 main#view{padding-bottom:8px!important}
+body:not(.newbie) .box.adv{display:grid;gap:12px;align-items:stretch}
+.box.adv .gauges{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;justify-items:center}
+@media(min-width:600px){.box.adv .gauge .gr{width:84px;height:84px}.box.adv .gauge b{font-size:16px}}
+.box.adv .gauge small{font-size:12.5px;font-weight:600;color:#6b6259}
+.box.adv>.row{flex-wrap:wrap;gap:6px}.box.adv>.row .tag{white-space:nowrap}
+.box.adv>p.lm{font-size:14px;line-height:1.5;color:#5c544c;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px}
 </style>
 </head>
 <body>
