@@ -1,5 +1,7 @@
 # Trust's Empire: Android app (React Native)
 
+Created by **Trust Muhau Mwendabai**, Lusaka, Zambia.
+
 A React Native app that runs the full Trust's Empire game offline. The game ships inside the APK (`android/app/src/main/assets/game`) and runs in a WebView. Progress is saved on the phone, and earnings keep growing while the app is closed.
 
 ## Get the APK
