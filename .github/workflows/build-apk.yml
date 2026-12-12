@@ -33,19 +33,19 @@ jobs:
           ./gradlew assembleRelease --no-daemon
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk TrustsEmpire.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk MyBillionaireEmpire.apk
 
       - name: Keep a copy on the run page
         uses: actions/upload-artifact@v4
         with:
-          name: TrustsEmpire-apk
-          path: TrustsEmpire.apk
+          name: MyBillionaireEmpire-apk
+          path: MyBillionaireEmpire.apk
 
       - name: Publish as a download (Releases)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Trust's Empire 1.0.${{ github.run_number }}
-          body: Download TrustsEmpire.apk below and open it on your Android phone to install.
-          files: TrustsEmpire.apk
+          name: My Billionaire Empire 1.0.${{ github.run_number }}
+          body: Download MyBillionaireEmpire.apk below and open it on your Android phone to install.
+          files: MyBillionaireEmpire.apk
           make_latest: true
