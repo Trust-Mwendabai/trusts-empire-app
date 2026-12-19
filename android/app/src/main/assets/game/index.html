@@ -394,6 +394,9 @@ textarea{width:100%;min-height:70px;font:13px/1.4 ui-monospace,monospace;border-
 @media(max-width:600px){.ydwr{grid-template-columns:30px 1fr auto auto auto}.ydwr small{display:none}}
 .ydflash{animation:ydf 1.6s}@keyframes ydf{0%,40%{box-shadow:0 0 0 4px #e0602b}100%{box-shadow:0 0 0 0 transparent}}
 details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.seg button{flex:none}
+.ydnew{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;background:linear-gradient(120deg,#1f7a4d,#12895a);color:#fff}.ydnew small{display:block;opacity:.9}.ydnew div{flex:1;min-width:180px}.ydnb{background:#ffcc33;color:#3a2a00;font-weight:800;font-size:12px;padding:3px 8px;border-radius:8px}.ydnew .btn.pri{background:#fff;color:#12895a;border-color:#fff}
+.seg button.lk{width:auto;height:auto;margin-right:0;vertical-align:baseline;fill:none}
 </style>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button data-a="tab" data-x="overview"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Home</span></button>
@@ -917,7 +920,7 @@ function render(){dqToday();try{gsCheck()}catch(e){}if(window.__api)setTimeout(n
   
   drawCity();
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.x===tab||(tab==='rewards'&&b.dataset.x==='lessons')));
-  setTimeout(()=>{const h3=$('#c3host');if(h3){if(S.no3d||!c3Mount(h3)){h3.remove();const f=$('#f3');if(f){f.hidden=false;f3Init()}}}else if($('#f3'))f3Init()},0);$('#view').innerHTML=(S.chal&&!lessonId?scnBar():'')+(lessonId?vLesson(lessonId):({overview:vHome,property:vProp,industry:vBiz,bank:vMoney,lessons:vLessons,rewards:vRewards,world:vWorld,profile:vProfile,help:vHelp})[tab]());if(tab==='world'){wPins();if(wView==='3d'){gDraw();gStart()}}if(tab==='world'&&S.wflash)setTimeout(()=>{S.wflash=null},2500);
+  setTimeout(()=>{const h3=$('#c3host');if(h3){if(S.no3d||!c3Mount(h3)){h3.remove();const f=$('#f3');if(f){f.hidden=false;f3Init()}}}else if($('#f3'))f3Init()},0);$('#view').innerHTML=(S.chal&&!lessonId?scnBar():'')+(lessonId?vLesson(lessonId):({overview:()=>ydBanner()+vHome(),property:vProp,industry:vBiz,bank:vMoney,lessons:vLessons,rewards:vRewards,world:vWorld,profile:vProfile,help:vHelp})[tab]());if(tab==='world'){wPins();if(wView==='3d'){gDraw();gStart()}}if(tab==='world'&&S.wflash)setTimeout(()=>{S.wflash=null},2500);
   if(tab==='overview')setupChart();
   applyPagers();
 }
@@ -2966,12 +2969,14 @@ function ydAct(a,x,el){const W=ydS(),[id,k]=x.split(':'),d=id&&WBo(id),b=id&&W.b
    case 'ydskip':{if(Date.now()<(W.skipT||0))return toast('You can swap an order once a minute.');W.ord=W.ord.filter(z=>String(z.id)!==id);W.skipT=Date.now()+60000;ydOrders();break}
    case 'ydwh':{const c=20000*((W.wh||0)+1)*S.cpi;if(S.cash<c)return toast('Not enough cash.');S.cash-=c;W.wh=(W.wh||0)+1;toast(`Warehouse now holds ${ydCap()} crates`);break}
    case 'ydfull':{const h=$('#ydhost');if(h){W3full=!W3full;h.classList.toggle('full',W3full);document.body.classList.toggle('c3lock',W3full);if(W3)w3Resize(h)}return}
+   case 'ydopen':{bizSeg='works';if(location.hash==='#industry')render();else location.hash='industry';scrollTo(0,0);return}
    case 'ydgo':{const e=document.getElementById('yd-'+id);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('ydflash');void e.offsetWidth;e.classList.add('ydflash')}return}
   }
   check();save();render()}
 function ydCollect(id){const W=ydS(),b=W.b[id],d=WBo(id);if(!b||d.shop)return;let n=0,full=false;for(const l of b.L)if(l.st==='done'){const R=d.rec[l.r!=null?l.r:b.r],out=R.n+ydMod(id,b,'y');if(ydPut(R.o,out)){n+=out;l.st='off';W.made=(W.made||0)+out;if(!b.w)ydStart(id,l)}else full=true}
   if(n){snd('coin');addXP(2,'Harvest')}if(full)toast('Warehouse full. Sell goods or upgrade the warehouse.');w3Pop(id,n?'+'+n:'Full');save();render()}
-function vWorks(){const W=ydS();ydOrders();const L=level(),own=Object.keys(W.b).length,est=ydEstMo();
+function ydBanner(){const W=S.yard;if(W&&W.seen)return '';return `<div class="box ydnew"><span class="ydnb">NEW</span><div><b>Works: farms, factories and a supermarket in 3D</b><small>Hire workers and buy machines so your businesses run themselves.</small></div><button class="btn pri" data-a="ydopen">Open Works</button></div>`}
+function vWorks(){const W=ydS();W.seen=1;ydOrders();const L=level(),own=Object.keys(W.b).length,est=ydEstMo();
   setTimeout(()=>{const h=$('#ydhost');if(h&&!w3Mount(h)){h.classList.add('no3d');h.innerHTML='<p class="muted" style="padding:16px;margin:0">The 3D view is not available on this device. Everything below still works.</p>'}},0);
   const stockRows=Object.keys(WG).filter(g=>W.st[g]>0||ydPool().includes(g));
   const ordH=W.ord.length?W.ord.map(o=>{const ok=Object.entries(o.g).every(([g,q])=>W.st[g]>=q);return `<div class="ydo ${ok?'ok':''}"><div class="ydoh">${pic('truck')}<b>${esc(o.who)}</b></div><div class="ydog">${Object.entries(o.g).map(([g,q])=>`<span class="${W.st[g]>=q?'pos':''}">${pic(WG[g][1])}${q} ${WG[g][0]} <small class="muted">(${W.st[g]||0})</small></span>`).join('')}</div><div class="row"><b class="num pos">+${Kc(o.r*S.cpi)}</b><small class="muted">+${o.xp} XP</small><button class="btn sm ${ok?'pri':''}" data-a="yddel" data-x="${o.id}" ${ok?'':'disabled'}>Deliver</button><button class="btn sm" data-a="ydskip" data-x="${o.id}" aria-label="Swap order">${pic('arrows-clockwise')}</button></div></div>`}).join(''):'<p class="muted" style="margin:0">Build a farm, factory or mine and buyers will send orders here.</p>';
