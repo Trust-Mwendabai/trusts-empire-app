@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {BackHandler, Linking, StatusBar, StyleSheet} from 'react-native';
+import {BackHandler, Linking, Share, StatusBar, StyleSheet} from 'react-native';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {WebView} from 'react-native-webview';
 
@@ -54,6 +54,15 @@ export default function App() {
               return false;
             }
             return true;
+          }}
+          onMessage={(e: {nativeEvent: {data: string}}) => {
+            // The game asks the app to open Android's share sheet.
+            try {
+              const m = JSON.parse(e.nativeEvent.data);
+              if (m && m.t === 'share' && typeof m.text === 'string') {
+                Share.share({message: m.text}).catch(() => {});
+              }
+            } catch {}
           }}
           style={styles.root}
         />
