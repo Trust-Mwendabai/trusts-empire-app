@@ -370,6 +370,31 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.fl{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;font-size:14px}.thumb{width:68px;height:68px}}
 textarea{width:100%;min-height:70px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
 </style>
+<style>
+.yd3{min-height:300px;margin-bottom:12px}.yd3.no3d{min-height:0}
+.ydsum{display:grid;gap:8px;margin-bottom:12px}
+.ydord{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.ydo{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;background:var(--card)}.ydo.ok{border-color:var(--gr)}
+.ydoh{display:flex;gap:6px;align-items:center}.ydoh svg,.ydog svg,.ydst svg,.ydmac svg,.ydslot svg,.ydchips svg{width:18px;height:18px;fill:currentColor;flex:none}
+.ydog{display:flex;flex-wrap:wrap;gap:4px 12px}.ydog span{display:inline-flex;gap:4px;align-items:center;font-weight:600}.ydog span.pos{color:var(--gr)}
+.ydo .row{align-items:center;gap:8px}.ydo .row .btn:first-of-type{margin-left:auto}
+.ydchips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;text-align:left}
+.chip svg{display:inline;vertical-align:-3px;margin-right:4px}.chip small{font-weight:500;opacity:.75;font-size:12px}
+.chip.on{background:#e0602b;border-color:#e0602b;color:#fff}
+.ydln{display:grid;gap:2px}.ydln .bar{margin:0}.ydln .bar i{display:block;height:100%;transition:width 1s linear}
+.ydst{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ydst>span{display:inline-flex;gap:5px;align-items:center;margin-right:auto}
+.ydmac{display:flex;flex-wrap:wrap;gap:6px}.ydmac .btn,.ydmac .tag{display:inline-flex;gap:5px;align-items:center}
+.tag.on{background:var(--gr);color:#fff;border-color:var(--gr)}
+.ydsh{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ydslot{border:1.5px solid var(--line);border-radius:10px;padding:6px;display:grid;justify-items:center;text-align:center;gap:1px;background:var(--bg);font-size:12px;min-height:74px;align-content:center}.ydslot b{font-size:16px}.ydslot.empty{border-style:dashed}
+.ydwh{display:grid;gap:4px}
+.ydwr{display:grid;grid-template-columns:30px 1fr auto auto auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.ydgi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--gc) 45%,#fff)}.ydgi svg{width:18px;height:18px;fill:#3a2f25}
+@media(max-width:600px){.ydwr{grid-template-columns:30px 1fr auto auto auto}.ydwr small{display:none}}
+.ydflash{animation:ydf 1.6s}@keyframes ydf{0%,40%{box-shadow:0 0 0 4px #e0602b}100%{box-shadow:0 0 0 0 transparent}}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+</style>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button data-a="tab" data-x="overview"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Home</span></button>
   <button data-a="tab" data-x="property"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z" opacity="0.2"/><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg><span>Property</span></button>
@@ -620,7 +645,7 @@ const effCap=(f,id)=>f.cap*(f.player&&(hasV('solar')||sysL('backup'))&&has('load
 function unitCost(f,id){const d=IND[id];let c=f.c*costMult(id)*(f.player?(1-.03*(f.train||0))*(hasV('truck')?.92:1)*(S.role==='motsepe'&&id==='mine'?.95:1):1);if(f.player&&d.up){const u=player(d.up);if(u){const cov=Math.min(1,u.cap/(f.cap*d.ratio));c-=d.save*S.cpi*cov*(S.missions.m2?1.2:1)*(S.role==='dangote'?1.2:1)}}return c}
 const assetVal=(f,id)=>f.cap/IND[id].q*IND[id].B*S.cpi*.8;
 const propVal=()=>sum(S.props.map(p=>p.value));
-const bizVal=()=>sum(ORDER.map(id=>{const f=player(id);return f?assetVal(f,id):0}))+sum((S.ven||[]).map(v=>v.value));
+const bizVal=()=>sum(ORDER.map(id=>{const f=player(id);return f?assetVal(f,id):0}))+sum((S.ven||[]).map(v=>v.value))+ydVal();
 const debt=()=>sum(S.loans.map(l=>l.bal));
 const netWorth=()=>S.cash+(S.efund||0)+propVal()+bizVal()+invVal()+luxVal()-debt();
 function unlCheck(silent){if(!S.unl)S.unl={};const nw=netWorth();S.peak=Math.max(S.peak||0,nw);const nu=ORDER.filter(id=>!S.unl[id]&&iUnl(id));nu.forEach(id=>S.unl[id]=S.month+1);if(nu.length&&!silent&&S.unlInit){snd('rank');queue(()=>modal(`<h2>New industr${nu.length>1?'ies':'y'} unlocked</h2><p>Your net worth passed ${Kc(Math.max(...nu.map(id=>INW[id])))}. You can now build:</p><div class="unlk">${nu.map(id=>`<div class="ulr">${ithumb(id)}<div><b>${IND[id].name}</b><small class="muted">${ICAT.find(c=>c[0]===ICATOF[id])[1]} · from ${Kc(IND[id].B*S.cpi)}</small></div></div>`).join('')}</div><div class="row"><button class="btn pri" data-a="isel" data-x="${nu[0]}">Take a look</button><button class="btn" data-a="close">Later</button></div>`))}S.unlInit=1}
@@ -639,7 +664,7 @@ function queue(fn){Q.push(fn);if(!qOpen)nextQ()}
 function nextQ(){const fn=Q.shift();if(fn){qOpen=true;fn()}else{qOpen=false;$('#modal').hidden=true;render()}}
 
 /* ---------- confirmations for big decisions ---------- */
-const CFM={fcol:['Collect this quick flip?','sell'],buy:['Buy this property?','buy'],build:['Build or expand?','buy'],vbuy:['Open this business?','buy'],vup:['Upgrade this business?','buy'],wbuy:['Expand into this market?','buy'],acq:['Buy out this company?','buy'],cbLaunch:['Launch your business?','buy'],lbuy:['Confirm this spending?','spend'],borrow:['Take this loan?','loan'],bond:['Buy this bond?','buy'],sellProp:['Sell this property?','sell'],sellBiz:['Sell this industry?','sell'],vsell:['Sell this business?','sell'],wsell:['Leave this market?','sell'],tier:['Switch bank account?','buy']};
+const CFM={ydbuild:['Build this?','buy'],ydmach:['Buy this machine?','buy'],ydwh:['Make the warehouse bigger?','buy'],fcol:['Collect this quick flip?','sell'],buy:['Buy this property?','buy'],build:['Build or expand?','buy'],vbuy:['Open this business?','buy'],vup:['Upgrade this business?','buy'],wbuy:['Expand into this market?','buy'],acq:['Buy out this company?','buy'],cbLaunch:['Launch your business?','buy'],lbuy:['Confirm this spending?','spend'],borrow:['Take this loan?','loan'],bond:['Buy this bond?','buy'],sellProp:['Sell this property?','sell'],sellBiz:['Sell this industry?','sell'],vsell:['Sell this business?','sell'],wsell:['Leave this market?','sell'],tier:['Switch bank account?','buy']};
 function askConfirm(b,a){if(a==='fcol'){const F=FLIPS.find(f=>f[0]===b.dataset.x),fl=(S.flips||[]).find(f=>f.id===b.dataset.x);if(F&&fl){window.__cfmEl=b;window.__cfmSel=`[data-a="fcol"][data-x="${b.dataset.x}"]`;const lo=fl.cost*(1+(F[4]-1)*.6),hi=fl.cost*(1+(F[4]-1)*1.4);queue(()=>modal(`<div class="cfm"><span class="cfi">${pic(F[2]||'coins')}</span><h2>Collect: ${esc(F[1])}</h2><p style="margin:0"><b>Collecting means selling your stock now and taking the money.</b> The flip then ends, and you can start a new one.</p><div class="cfrow"><span>You put in</span><b class="num">${Kc(fl.cost)}</b></div><div class="cfrow"><span>You will usually get back</span><b class="num pos">${Kc(lo)} to ${Kc(hi)}</b></div><div class="cfrow"><span>Chance it goes wrong</span><b class="num neg">${Math.round(F[6]*100)}% · then only ${Kc(fl.cost*.7)}</b></div><p class="muted" style="margin:0">The exact amount is random, like real trading. Cash goes straight into your bank balance.</p><div class="row cfb"><button class="btn" data-a="cfmno">Not yet</button><button class="btn pri" data-a="cfmyes">Yes, collect</button></div></div>`));return}}const [h,k]=CFM[a],card=b.closest('.pc')||b.closest('.vcard')||b.closest('.lux')||b.closest('.box'),nm=(()=>{if(!card||card===b)return '';for(const q of ['.pb>b','.pb .row>b','.ico','h2','h3','b']){const e=card.querySelector(q);if(e&&!b.contains(e)&&e.textContent.trim())return e.textContent}return ''})(),what=b.textContent.replace(/\d+% funded/,'').replace(/\s+/g,' ').trim(),amt=(what.match(/[−-]?[KR$£€][\d.,]+[kMB]?/)||[''])[0];
   window.__cfmEl=b;window.__cfmSel=`[data-a="${a}"]${b.dataset.x!=null?`[data-x="${(window.CSS&&CSS.escape?CSS.escape(b.dataset.x):b.dataset.x.replace(/["\\]/g,'\\$&'))}"]`:''}`;
   const icon={buy:'shopping-cart',sell:'storefront',spend:'confetti',loan:'bank'}[k];
@@ -1937,8 +1962,8 @@ function vProfile(){const P=prof(),nw=netWorth(),rd=LORDER.filter(k=>S.cards[k])
   <b>Colour</b><div class="avc">${AVC.map(c=>`<button data-a="pfcol" data-x="${c}" aria-pressed="${P.col===c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
   <div class="row"><button class="btn pri" data-a="pfsave">${pic('check-circle')}Save profile</button></div></div>`}
 let bizSeg='small';
-function vBiz(){if(!fOn('b:'+bizSeg))bizSeg='small';const seg=`<div class="seg" role="tablist">${[['small','Businesses','storefront'],['industry','Industries','factory'],['systems','Systems','gear'],['people','People','users-four'],['side','Hustles','laptop']].map(([k,l,i])=>`<button data-a="bseg" data-x="${k}" aria-selected="${bizSeg===k}" class="${fOn('b:'+k)?'':'lk'}">${pic(fOn('b:'+k)?i:'lock')}<span>${l}</span></button>`).join('')}</div>`;
-  return seg+(bizSeg==='industry'?vInd():bizSeg==='systems'?vSystems():bizSeg==='people'?vPeople():bizSeg==='side'?vSide():vVentures())}
+function vBiz(){if(!fOn('b:'+bizSeg))bizSeg='small';const seg=`<div class="seg" role="tablist">${[['small','Businesses','storefront'],['works','Works','warehouse'],['industry','Industries','factory'],['systems','Systems','gear'],['people','People','users-four'],['side','Hustles','laptop']].map(([k,l,i])=>`<button data-a="bseg" data-x="${k}" aria-selected="${bizSeg===k}" class="${fOn('b:'+k)?'':'lk'}">${pic(fOn('b:'+k)?i:'lock')}<span>${l}</span></button>`).join('')}</div>`;
+  return seg+(bizSeg==='works'?vWorks():bizSeg==='industry'?vInd():bizSeg==='systems'?vSystems():bizSeg==='people'?vPeople():bizSeg==='side'?vSide():vVentures())}
 function vSide(){return `<p class="lm muted" style="margin:0">Side hustles pay every month you keep them going, but they cost energy and stop the moment you stop. That is earned income, not passive income.</p><div class="mg" data-pg="side" data-per="6">${SIDE.map(h=>`<button data-a="side" data-x="${h.id}" class="${S.side[h.id]?'on':''}"><span class="ico">${pic(h.ic)}${h.name}</span><small>+${Kc(sidePay(h))}/mo · −${h.en} energy/mo</small><b>${S.side[h.id]?'Working · tap to stop':'Start'}</b></button>`).join('')}</div>`}
 const amtSel=(id,list)=>`<select id="${id}">${list.map(a=>`<option value="${a}">${K(a)}</option>`).join('')}</select>`;
 function vInvest(){const cs=[5000,10000,25000,50000,100000,250000,500000,1000000].filter(a=>a<=Math.max(0,S.cash));const c=S.chil;
@@ -2042,6 +2067,7 @@ function estBreak(){const R=[],add=(l,v,p)=>{if(Math.abs(v)>=1)R.push([l,v,p])};
   add('Side hustles',sum(SIDE.filter(h=>S.side[h.id]).map(h=>sidePay(h))),0);
   add('Interest',S.fd*fdRate()/12+sum(S.bonds.map(b=>b.amt))*.18/12,1);
   if(S.wm)add('Global markets',sum(WM.filter(m=>m[5]&&S.wm[m[0]].you>.005).map(m=>wInc(m[0]))),1);
+  if(!YD_ADV&&S.yard){const e=ydEstMo();add('Farms and factories',e,e>0?1:0)}
   add('Leisure assets',sum(S.lux.map(x=>(LT(x.t).inc||0)*S.cpi)),1);
   add('Living costs',-(S.living+STYLE[S.style][1]*S.cpi+(S.ins?600*S.cpi:0)),0);
   add('Lifestyle and giving',-sum(S.lux.map(x=>luxUp(LT(x.t))*S.cpi)),0);
@@ -2634,11 +2660,12 @@ function sky(){const sc=$('#scene');if(!sc)return;const h=S.mins/60;let i=0;whil
 const REAL_MIN_PER_DAY=60/7;const GM_PER_MS=1440/(REAL_MIN_PER_DAY*60000);
 let efAcc=0,feT=0;function floatEarn(rr){const now=Date.now();if(!feT){feT=now;efAcc=0;return}if(now-feT<6000)return;const d=efAcc;efAcc=0;feT=now;if(Math.abs(d)<1||document.hidden)return;if(d>0&&now-(window.__lc||0)>30000){window.__lc=now;snd('coin')}const el=document.createElement('span');el.className='fearn '+(d<0?'neg':'');el.textContent=(d<0?'−':'+')+'K'+Math.round(Math.abs(d)).toLocaleString('en-US');const ch=$('#tCash');if(!ch)return;ch.parentElement.style.position='relative';ch.parentElement.append(el);setTimeout(()=>el.remove(),1800)}
 function acc(x){efAcc+=x;if(x>0)bump('earn',x);S.cash+=x;S.acc=(S.acc||0)+x}
-function advance(now,silent){let gm=(now-S.realT)*GM_PER_MS;S.realT=now;if(!(gm>0)||S.over)return 0;let months=0,nd=false,r=estRate();
+function advance(now,silent){YD_ADV=true;try{return advance0(now,silent)}finally{YD_ADV=false}}
+function advance0(now,silent){let gm=(now-S.realT)*GM_PER_MS;S.realT=now;if(!(gm>0)||S.over)return 0;let months=0,nd=false,r=estRate();
   while(gm>0&&!S.over){const left=1440-S.mins;if(gm<left){S.mins+=gm;acc(r*gm/1440);break}gm-=left;acc(r*left/1440);S.mins=0;S.day++;nd=true;
     if(S.day>dim(S.month)){nextMonth(silent);months++;r=estRate();if(months>=240){S.realT=now;break}}}
   if(nd&&!silent)save();return months}
-function tick(){if(!S||S.over)return;const now=Date.now(),gap=now-S.realT;
+function tick(){if(!S||S.over)return;try{ydTick()}catch(e){console.warn(e)}const now=Date.now(),gap=now-S.realT;
   if(gap>15000){const b={cash:S.cash,nw:netWorth(),m:S.month,d:S.day};S.away=[];quiet=true;const months=advance(now,true);quiet=false;S.sleptDay=S.day;save();render();
     if(gap>120000)queue(()=>awayModal(gap,b,months));return}
   advance(now,false);
@@ -2683,6 +2710,7 @@ function setupChart(){const s=$('#chart');if(!s)return;if(ro)ro.disconnect();con
 /* ---------- events binding ---------- */
 document.addEventListener('click',e=>{{const b0=e.target.closest&&e.target.closest('[data-a]');{const A=b0&&b0.dataset.a;if(b0&&b0.disabled)snd('no');else if(A){if(['buy','vbuy','build','wbuy','fstart','vup','acq','cbLaunch','startup','side'].includes(A))snd('deal');else if(A==='dqc')snd('coin');else if(['sellBiz','sellProp','vsell','wsell','fxsell','fdOut'].includes(A))snd('sell');else if(A==='lbuy')snd(/give|tithe|church|charity|sponsor|donat/i.test(b0.dataset.x||'')?'give':'spend');else if(['tab','bseg','mseg','scat','gospend','vfilt','lbscope','wcont'].includes(A))snd('tab');else if(A==='setmode'||A==='lmode')snd('mode');else if(!['ans','mq','loanAns','sound'].includes(A))snd('tap')}else if(e.target.closest&&e.target.closest('button,a,.tabs button'))snd('tap')}}if(wMoved&&e.target.closest&&e.target.closest('#wsvg')){wMoved=false;return}if(gMoved&&e.target.closest&&e.target.closest('#gsvg')){gMoved=false;return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,x=b.dataset.x||'';
   if(CFM[a]&&!window.__cfm&&!window.__noConfirm&&!b.closest('#sheet')&&S.confirm!==false){askConfirm(b,a);return}window.__cfm=false;
+  if(a.startsWith('yd')){ydAct(a,x,b);return}
   switch(a){
     case 'tab':if(!fOn(x)){queue(()=>modal(lockModal(x)));return}if(x==='bank')learn('interest');if(location.hash==='#'+x)route();else location.hash=x;return;
     case 'close':nextQ();save();return;
@@ -2839,6 +2867,275 @@ document.addEventListener('click',e=>{{const b0=e.target.closest&&e.target.close
 document.addEventListener('input',e=>{if(e.target.id==='lsearch'){const q=e.target.value.trim().toLowerCase(),rs=$('#lsres'),cs=$('#lcourses');if(rs&&cs){rs.hidden=!q;cs.hidden=!!q}document.querySelectorAll('#lsres .lcard').forEach(c=>c.classList.toggle('nomatch',!!q&&!c.dataset.t.includes(q)));PGS.lsearch=0;applyPagers();return}if(e.target.id==='gAmt'){gDraft.amt=+e.target.value||gDraft.amt;return}const fk=e.target.dataset&&e.target.dataset.fc;if(fk){fc[fk]=+e.target.value;$('#fv-'+fk).textContent=fc[fk]+e.target.dataset.u;$('#fco').innerHTML=fcOut();return}const sk=e.target.dataset&&e.target.dataset.sim;if(sk){sim[sk]=+e.target.value;$('#sv-'+sk).textContent=simLab(sk);$('#simo').innerHTML=simHTML();return}const id=e.target.dataset&&e.target.dataset.pm;if(!id)return;const f=player(id);f.pm=+e.target.value/100;if(S.cap[id]>S.month)f.pm=Math.min(f.pm,1.05);$('#pl-'+id).textContent=K(ref(id)*f.pm)});
 document.addEventListener('change',e=>{if(e.target.id==='vsort'){vSort=e.target.value;render();return}if(e.target.dataset&&e.target.dataset.pm){const id=e.target.dataset.pm,f=player(id),old=+e.target.dataset.old;save();if(f.pm<.9)learn('pricewar');if(S.learnMode&&(f.pm>=1.15||f.pm<=.85)&&Math.abs(f.pm-old)>.01){guard(qPrice(f),()=>{});pendAct.undo=()=>{f.pm=old}}else render()}if(e.target.id==='amt')draft.amt=+e.target.value;if(e.target.id==='term')draft.term=+e.target.value});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('svg [tabindex][data-a]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.key==='Escape'&&qOpen&&!$('#sheet .opts button:not(:disabled)'))nextQ();});
+/* ===== Works: farms, factories, supermarket and mines, run by workers and machines, shown as a 3D yard ===== */
+const YD_HRS=()=>REAL_MIN_PER_DAY*30/60;
+const WG={maize:['Maize','grains',25,'#e8c547'],wheat:['Wheat','grains',32,'#d9b25c'],soya:['Soya beans','plant',40,'#7fb24a'],tomato:['Tomatoes','plant',30,'#e0442f'],
+ eggs:['Eggs','egg',18,'#f6ead2'],mealie:['Mealie-meal','bowl-food',110,'#f3efe4'],flour:['Flour','bowl-food',135,'#ffffff'],bread:['Bread','hamburger',75,'#c98a4a'],
+ oil:['Cooking oil','drop',170,'#f2c230'],sauce:['Tomato sauce','drop',165,'#c0392b'],ore:['Copper ore','mountains',250,'#8a6a55'],copper:['Copper cathodes','cube',1300,'#d2783c']};
+const wRet=g=>Math.round(WG[g][2]*1.5);
+const YD_NOSHOP=['ore','copper'];
+const WB=[
+ {id:'field',name:'Crop fields',ic:'plant',cost:25000,lvl:1,role:'Farmhand',wage:900,col:'#7fb24a',note:'Grow maize, wheat, soya and tomatoes.',
+  rec:[{o:'maize',n:2,s:240},{o:'wheat',n:2,s:300},{o:'soya',n:2,s:360},{o:'tomato',n:3,s:420}],mac:[['tractor','Tractor','truck',40000,{sp:1.5},'Crops grow 50% faster'],['irrig','Irrigation pumps','drop',30000,{y:1},'+1 crate every harvest']]},
+ {id:'coop',name:'Chicken coop',ic:'bird',cost:35000,lvl:1,role:'Poultry keeper',wage:900,col:'#f4efe6',note:'Hens turn maize into eggs.',
+  rec:[{i:{maize:1},o:'eggs',n:3,s:300}],mac:[['feeder','Automatic feeders','gear',25000,{sp:1.5},'Eggs come 50% faster']]},
+ {id:'mill',name:'Grain mill',ic:'factory',cost:60000,lvl:1,role:'Miller',wage:1400,col:'#e7dcc8',note:'Grinds maize into mealie-meal and wheat into flour.',
+  rec:[{i:{maize:3},o:'mealie',n:1,s:240},{i:{wheat:3},o:'flour',n:1,s:240}],mac:[['roller','Roller mill','gear',70000,{sp:1.5},'Mills 50% faster']]},
+ {id:'bakery',name:'Bakery',ic:'hamburger',cost:90000,lvl:2,role:'Baker',wage:1400,col:'#c96d4a',note:'Bakes bread from flour and eggs.',
+  rec:[{i:{flour:1,eggs:2},o:'bread',n:3,s:300}],mac:[['oven','Electric ovens','lightning',50000,{sp:1.6},'Bakes 60% faster']]},
+ {id:'oilp',name:'Cooking-oil press',ic:'drop',cost:120000,lvl:2,role:'Press operator',wage:1500,col:'#f2d27a',note:'Presses soya beans into cooking oil.',
+  rec:[{i:{soya:3},o:'oil',n:1,s:300}],mac:[['expeller','Expeller press','gear',80000,{sp:1.6},'Presses 60% faster']]},
+ {id:'cannery',name:'Tomato cannery',ic:'factory',cost:100000,lvl:2,role:'Cannery worker',wage:1400,col:'#e8a090',note:'Cooks tomatoes into tomato sauce.',
+  rec:[{i:{tomato:4},o:'sauce',n:1,s:300}],mac:[['cooker','Steam cooker','gear',70000,{sp:1.6},'Cooks 60% faster']]},
+ {id:'shop',name:'Supermarket',ic:'shopping-cart',cost:80000,lvl:1,shop:1,col:'#f4efe6',note:'Sells your goods at retail prices, 50% above wholesale.',
+  mac:[['tills','Barcode tills','calculator',40000,{till:1.5},'Cashiers serve 50% faster'],['shelves','Extra shelves','squares-four',30000,{slots:4},'+4 shelves for more products'],['self','Self-checkout','device-tablet',120000,{self:1},'Serves customers with no cashier']]},
+ {id:'mine',name:'Copper mine',ic:'mountains',cost:600000,lvl:3,role:'Miner',wage:4000,col:'#8a6a55',note:'Digs copper ore.',
+  rec:[{o:'ore',n:1,s:300}],mac:[['drill','Drill rig','gear',250000,{sp:1.6},'Digs 60% faster'],['ortruck','Ore trucks','truck',200000,{y:1},'+1 ore every load']]},
+ {id:'smelter',name:'Copper smelter',ic:'lightning',cost:900000,lvl:4,role:'Smelter worker',wage:4500,col:'#9aa3ad',note:'Melts copper ore into copper cathodes for export.',
+  rec:[{i:{ore:4},o:'copper',n:1,s:480}],mac:[['furnace','Electric furnace','lightning',400000,{sp:1.5},'Smelts 50% faster']]}];
+const WBo=id=>WB.find(b=>b.id===id);
+const YD_CASH=1100,YD_RST=900,YD_MAXW=4;
+let YD_ADV=false,ydDirty=false,ydLastR=0,ydFx=[];
+function ydS(){if(!S.yard)S.yard={t:Date.now(),b:{},st:{},wh:0,ord:[],mo:{m:S.month,sales:0,whole:0,wages:0,up:0},last:null,ema:0,cust:0,rs:0,sold:0,skipT:0};const W=S.yard;Object.keys(WG).forEach(g=>{if(W.st[g]==null)W.st[g]=0});return W}
+const ydCap=()=>150+150*(ydS().wh||0);
+const ydUsed=()=>sum(Object.values(ydS().st));
+const ydHas=(b,k)=>!!(b&&b.m&&b.m[k]);
+function ydMod(id,b,k){const d=WBo(id);let v=k==='sp'||k==='till'?1:0;(d.mac||[]).forEach(m=>{if(ydHas(b,m[0])&&m[4][k]!=null)v=k==='sp'||k==='till'?v*m[4][k]:v+m[4][k]});return v}
+function ydCostMo(){const W=ydS();let c=0;for(const id in W.b){const b=W.b[id],d=WBo(id);if(!d)continue;c+=d.shop?(b.c||0)*YD_CASH+(b.r2||0)*YD_RST:(b.w||0)*d.wage;(d.mac||[]).forEach(m=>{if(ydHas(b,m[0]))c+=m[3]*.015})}return c*S.cpi}
+function ydWorkers(){const W=ydS();return sum(Object.entries(W.b).map(([id,b])=>WBo(id).shop?(b.c||0)+(b.r2||0):(b.w||0)))}
+function ydEstMo(){if(!S.yard)return 0;const W=S.yard;if(!Object.keys(W.b).length)return 0;return W.ema*YD_HRS()-ydCostMo()}
+function ydVal(){if(!S.yard)return 0;const W=S.yard;let v=0;for(const id in W.b){const d=WBo(id),b=W.b[id];v+=d.cost*.7;(d.mac||[]).forEach(m=>{if(ydHas(b,m[0]))v+=m[3]*.5})}for(let i=1;i<=(W.wh||0);i++)v+=20000*i*.5;v+=sum(Object.keys(WG).map(g=>(W.st[g]||0)*WG[g][2]));return v*S.cpi}
+function ydLines(id){const b=ydS().b[id];return b?(b.w>0?b.w:1):0}
+function ydSync(id){const b=ydS().b[id];if(!b||WBo(id).shop)return;const n=ydLines(id);while(b.L.length<n)b.L.push({t:0,st:'off'});if(b.L.length>n){const keep=b.L.filter(l=>l.st==='run'||l.st==='done').concat(b.L.filter(l=>!(l.st==='run'||l.st==='done')));b.L=keep.slice(0,n)}}
+function ydDur(id,b){return WBo(id).rec[b.r].s/ydMod(id,b,'sp')}
+function ydOut(id,b){const R=WBo(id).rec[b.r];return R.n+ydMod(id,b,'y')}
+function ydCanStart(R){const W=ydS();return !R.i||Object.entries(R.i).every(([g,q])=>(W.st[g]||0)>=q)}
+function ydTake(R){const W=ydS();if(R.i)for(const g in R.i)W.st[g]-=R.i[g]}
+function ydStart(id,l){const b=ydS().b[id],R=WBo(id).rec[b.r];if(!ydCanStart(R)){if(l.st!=='idle'){l.st='idle';ydDirty=true}return false}ydTake(R);l.st='run';l.t=0;l.r=b.r;ydDirty=true;return true}
+function ydPut(g,n){const W=ydS();if(ydCap()-ydUsed()<n)return false;W.st[g]+=n;return true}
+function ydSim(dt,open){const W=ydS();let left=dt;while(left>0){const s=Math.min(left,10);left-=s;ydStep(s,open)}}
+function ydStep(dt,open){const W=ydS(),H=YD_HRS()*3600;
+  const cost=ydCostMo()*dt/H;if(cost){S.cash-=cost;const mo=W.mo;let wg=0;for(const id in W.b){const b=W.b[id],d=WBo(id);wg+=d.shop?(b.c||0)*YD_CASH+(b.r2||0)*YD_RST:(b.w||0)*d.wage}wg*=S.cpi*dt/H;mo.wages+=wg;mo.up+=cost-wg}
+  let rev=0;
+  for(const id in W.b){const d=WBo(id),b=W.b[id];if(d.shop)continue;ydSync(id);const auto=b.w>0;
+    for(const l of b.L){const r=l.r!=null?l.r:b.r,R=d.rec[r],dur=R.s/ydMod(id,b,'sp'),out=R.n+ydMod(id,b,'y');
+      if(l.st==='run'){l.t+=dt;if(l.t>=dur){l.t=dur;if(auto){if(ydPut(R.o,out)){W.made=(W.made||0)+out;l.st='off';ydStart(id,l)}else if(l.st!=='full'){l.st='full';ydDirty=true}}else{l.st='done';ydDirty=true}}}
+      else if(auto){if(l.st==='done'||l.st==='full'){if(ydPut(R.o,out)){l.st='off';ydStart(id,l)}else if(l.st!=='full'){l.st='full';ydDirty=true}}else if(l.st==='idle'||l.st==='off')ydStart(id,l)}}}
+  const sh=W.b.shop;if(sh){const d=WBo('shop');sh.sh=sh.sh||{};
+    if(sh.r2){W.rs+=sh.r2*20/60*dt;const n=Math.floor(W.rs);if(n>0){W.rs-=n;ydFill(n)}}
+    const rate=(sh.c||0)*2*ydMod('shop',sh,'till')+ydMod('shop',sh,'self')+(open&&!(sh.c)?1:0);
+    W.cust+=rate/60*dt;let guard=0;
+    while(W.cust>=1&&guard++<500){const have=Object.keys(sh.sh).filter(g=>sh.sh[g]>0);if(!have.length){W.cust=Math.min(W.cust,3);break}W.cust-=1;const g=have[Math.floor(Math.random()*have.length)],q=Math.min(sh.sh[g],1+Math.floor(Math.random()*3)),m=q*wRet(g)*S.cpi;sh.sh[g]-=q;S.cash+=m;W.mo.sales+=m;W.sold+=m;rev+=m;if(ydFx.length<8)ydFx.push(m);if(!sh.sh[g])ydDirty=true}}
+  W.ema+=(rev/dt*3600-W.ema)*Math.min(1,dt/1800)}
+function ydOn(g){const W=ydS(),sh=W.b.shop,o=sh&&sh.on&&sh.on[g];if(o!=null)return o;return !Object.keys(W.b).some(id=>(WBo(id).rec||[]).some(R=>R.i&&R.i[g]))}
+function ydSlots(){const sh=ydS().b.shop;return sh?4+ydMod('shop',sh,'slots'):0}
+function ydFill(max){const W=ydS(),sh=W.b.shop;if(!sh)return 0;sh.sh=sh.sh||{};sh.on=sh.on||{};let moved=0;const slots=ydSlots(),cap=12;
+  const goods=Object.keys(WG).filter(g=>!YD_NOSHOP.includes(g)&&ydOn(g)&&(W.st[g]>0||sh.sh[g]>0)).sort((a,b)=>wRet(b)-wRet(a));
+  for(const g of goods){if(moved>=max)break;const used=Object.keys(sh.sh).filter(k=>sh.sh[k]>0).length;if(!(sh.sh[g]>0)&&used>=slots)continue;const n=Math.min(cap-(sh.sh[g]||0),W.st[g],max-moved);if(n>0){W.st[g]-=n;sh.sh[g]=(sh.sh[g]||0)+n;moved+=n}}
+  if(moved)ydDirty=true;return moved}
+function ydPool(){const W=ydS(),P=[];for(const id in W.b){const d=WBo(id);(d.rec||[]).forEach(R=>{if(!P.includes(R.o))P.push(R.o)})}return P}
+function ydOrder(){const P=ydPool();if(!P.length)return null;const g={},k=Math.random()<.45&&P.length>1?2:1,pick=P.slice().sort(()=>Math.random()-.5).slice(0,k);let val=0;
+  pick.forEach(x=>{const w=WG[x][2],q=w>=1000?1+Math.floor(Math.random()*3):w>=100?2+Math.floor(Math.random()*5):4+Math.floor(Math.random()*9);g[x]=q;val+=w*q});
+  const who=['Shoprite Kabwata','Pick n Pay Cairo Rd','Kalingalinga market','Matero school kitchen','Copperbelt traders','Lusaka hotel group','Chipata wholesalers','Export buyer, Dar es Salaam'];
+  return{id:Date.now()%1e9+Math.floor(Math.random()*1000),g,r:Math.round(val*1.35/10)*10,xp:5+3*k,who:who[Math.floor(Math.random()*(pick.includes('copper')?8:7))]}}
+function ydOrders(){const W=ydS();W.ord=(W.ord||[]).filter(o=>Object.keys(o.g).every(g=>ydPool().includes(g)));while(W.ord.length<3){const o=ydOrder();if(!o)break;W.ord.push(o)}}
+function ydTick(){if(!S||S.over)return;const W=ydS(),now=Date.now();let dt=(now-W.t)/1000;W.t=now;if(!(dt>0))return;dt=Math.min(dt,7*86400);
+  if(dt>20){const sold0=W.sold,made0=W.made||0;ydSim(dt,false);const got=W.sold-sold0,mk=(W.made||0)-made0;if(got>=1||mk>0)setTimeout(()=>toast(`While you were away: your works made ${mk} crates${got>=1?` and the supermarket sold ${Kc(got)}`:''}`),1500);ydDirty=true}
+  else ydSim(dt,document.visibilityState!=='hidden');
+  if(W.mo.m!==S.month){W.last=W.mo;W.mo={m:S.month,sales:0,whole:0,wages:0,up:0}}
+  ydOrders();ydLive()}
+function ydLive(){if(tab!=='industry'||bizSeg!=='works'||lessonId)return;const W=ydS();
+  document.querySelectorAll('[data-ydp]').forEach(el=>{const[id,i]=el.dataset.ydp.split(':'),b=W.b[id],l=b&&b.L[+i];if(!l)return;const d=WBo(id),R=d.rec[l.r!=null?l.r:b.r],dur=R.s/ydMod(id,b,'sp');el.style.width=pct(l.st==='run'?clamp(l.t/dur,0,1):l.st==='done'||l.st==='full'?1:0);const tx=el.parentNode.nextElementSibling;if(tx&&tx.dataset.ydt!=null)tx.textContent=ydLineTxt(id,b,l)});
+  document.querySelectorAll('[data-yds]').forEach(el=>{el.textContent=W.st[el.dataset.yds]||0});
+  const u=$('#ydUsed');if(u)u.textContent=`${ydUsed()} / ${ydCap()}`;const sl=$('#ydSales');if(sl)sl.textContent=Kc(W.mo.sales);
+  if(ydDirty&&Date.now()-ydLastR>2500&&$('#modal').hidden&&!(W3&&W3.drag)){ydDirty=false;ydLastR=Date.now();const y=scrollY;render();scrollTo(0,y)}}
+function ydLineTxt(id,b,l){const d=WBo(id),R=d.rec[l.r!=null?l.r:b.r],dur=R.s/ydMod(id,b,'sp');if(l.st==='run'){const s=Math.max(0,Math.ceil(dur-l.t));return `${WG[R.o][0]} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} left`}
+  return l.st==='done'?'Ready! Tap Collect':l.st==='full'?'Warehouse full: sell or upgrade':l.st==='idle'?'Waiting for '+Object.keys(R.i||{}).map(g=>WG[g][0].toLowerCase()).join(' and '):b.w>0?'Starting…':'Not started'}
+function ydAct(a,x,el){const W=ydS(),[id,k]=x.split(':'),d=id&&WBo(id),b=id&&W.b[id];
+  switch(a){
+   case 'ydbuild':{if(b)return;if(level()<d.lvl)return toast(`Reach level ${d.lvl} to build this.`);const c=d.cost*S.cpi;if(S.cash<c)return toast('Not enough cash. Try the bank.');S.cash-=c;W.b[id]=d.shop?{c:0,r2:0,m:{},sh:{},on:{}}:{w:0,m:{},r:0,L:[{t:0,st:'off'}]};addXP(20,'Built: '+d.name);bump('buy');snd('deal');toast(d.shop?'Supermarket open! Fill the shelves to start selling.':d.name+' built. Choose what to make.');ydOrders();break}
+   case 'ydhire':{if(!b)return;if(d.shop){const f=k==='r'?'r2':'c';if((b[f]||0)>=(k==='r'?2:YD_MAXW))return toast('No room for more staff here.');b[f]=(b[f]||0)+1;toast(`Hired a ${k==='r'?'shelf restocker':'cashier'}: ${Kc((k==='r'?YD_RST:YD_CASH)*S.cpi)} a month`)}else{if(b.w>=YD_MAXW)return toast('This building is fully staffed.');b.w++;ydSync(id);b.L.forEach(l=>{if(l.st!=='run')ydStart(id,l)});toast(`Hired a ${d.role.toLowerCase()}: ${Kc(d.wage*S.cpi)} a month. They work even when the game is closed.`)}addXP(5,'New worker');break}
+   case 'ydfire':{if(!b)return;if(d.shop){const f=k==='r'?'r2':'c';if(b[f]>0)b[f]--}else if(b.w>0){b.w--;ydSync(id)}toast('Worker let go');break}
+   case 'ydmach':{const m=d.mac.find(z=>z[0]===k);if(!b||!m||ydHas(b,k))return;const c=m[3]*S.cpi;if(S.cash<c)return toast('Not enough cash. Try the bank.');S.cash-=c;b.m[k]=1;addXP(10,'Machine: '+m[1]);toast(m[1]+' installed: '+m[5]);break}
+   case 'ydrec':{if(!b)return;b.r=+k;if(!b.w){const l=b.L[0];if(l.st==='done'){toast('Collect first');return}if(l.st==='run'){toast('Wait for this batch to finish');return}if(!ydStart(id,l))toast('Not enough inputs in the warehouse')}else b.L.forEach(l=>{if(l.st==='idle'||l.st==='off')ydStart(id,l)});break}
+   case 'ydcol':return ydCollect(id);
+   case 'ydfill':{const n=ydFill(1e9);toast(n?`Put ${n} items on the shelves`:'Nothing in the warehouse to sell. Make some goods first.');break}
+   case 'ydon':{const sh=W.b.shop;if(!sh)return;sh.on=sh.on||{};sh.on[id]=!ydOn(id);if(!sh.on[id]&&sh.sh[id]){W.st[id]+=sh.sh[id];sh.sh[id]=0}break}
+   case 'ydsell':{const n=k==='all'?W.st[id]:Math.min(10,W.st[id]);if(!n)return;const m=n*WG[id][2]*S.cpi;W.st[id]-=n;S.cash+=m;W.mo.whole+=m;snd('coin');toast(`Sold ${n} ${WG[id][0].toLowerCase()} for ${Kc(m)}`);break}
+   case 'yddel':{const o=W.ord.find(z=>String(z.id)===id);if(!o)return;if(!Object.entries(o.g).every(([g,q])=>W.st[g]>=q))return toast('Not enough goods in the warehouse yet.');for(const g in o.g)W.st[g]-=o.g[g];const m=o.r*S.cpi;S.cash+=m;W.mo.whole+=m;W.ord=W.ord.filter(z=>z!==o);W.truck=1;snd('coin');addXP(o.xp,'Order for '+o.who);ydOrders();try{confetti()}catch(e){}break}
+   case 'ydskip':{if(Date.now()<(W.skipT||0))return toast('You can swap an order once a minute.');W.ord=W.ord.filter(z=>String(z.id)!==id);W.skipT=Date.now()+60000;ydOrders();break}
+   case 'ydwh':{const c=20000*((W.wh||0)+1)*S.cpi;if(S.cash<c)return toast('Not enough cash.');S.cash-=c;W.wh=(W.wh||0)+1;toast(`Warehouse now holds ${ydCap()} crates`);break}
+   case 'ydfull':{const h=$('#ydhost');if(h){W3full=!W3full;h.classList.toggle('full',W3full);document.body.classList.toggle('c3lock',W3full);if(W3)w3Resize(h)}return}
+   case 'ydgo':{const e=document.getElementById('yd-'+id);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('ydflash');void e.offsetWidth;e.classList.add('ydflash')}return}
+  }
+  check();save();render()}
+function ydCollect(id){const W=ydS(),b=W.b[id],d=WBo(id);if(!b||d.shop)return;let n=0,full=false;for(const l of b.L)if(l.st==='done'){const R=d.rec[l.r!=null?l.r:b.r],out=R.n+ydMod(id,b,'y');if(ydPut(R.o,out)){n+=out;l.st='off';W.made=(W.made||0)+out;if(!b.w)ydStart(id,l)}else full=true}
+  if(n){snd('coin');addXP(2,'Harvest')}if(full)toast('Warehouse full. Sell goods or upgrade the warehouse.');w3Pop(id,n?'+'+n:'Full');save();render()}
+function vWorks(){const W=ydS();ydOrders();const L=level(),own=Object.keys(W.b).length,est=ydEstMo();
+  setTimeout(()=>{const h=$('#ydhost');if(h&&!w3Mount(h)){h.classList.add('no3d');h.innerHTML='<p class="muted" style="padding:16px;margin:0">The 3D view is not available on this device. Everything below still works.</p>'}},0);
+  const stockRows=Object.keys(WG).filter(g=>W.st[g]>0||ydPool().includes(g));
+  const ordH=W.ord.length?W.ord.map(o=>{const ok=Object.entries(o.g).every(([g,q])=>W.st[g]>=q);return `<div class="ydo ${ok?'ok':''}"><div class="ydoh">${pic('truck')}<b>${esc(o.who)}</b></div><div class="ydog">${Object.entries(o.g).map(([g,q])=>`<span class="${W.st[g]>=q?'pos':''}">${pic(WG[g][1])}${q} ${WG[g][0]} <small class="muted">(${W.st[g]||0})</small></span>`).join('')}</div><div class="row"><b class="num pos">+${Kc(o.r*S.cpi)}</b><small class="muted">+${o.xp} XP</small><button class="btn sm ${ok?'pri':''}" data-a="yddel" data-x="${o.id}" ${ok?'':'disabled'}>Deliver</button><button class="btn sm" data-a="ydskip" data-x="${o.id}" aria-label="Swap order">${pic('arrows-clockwise')}</button></div></div>`}).join(''):'<p class="muted" style="margin:0">Build a farm, factory or mine and buyers will send orders here.</p>';
+  const cards=WB.map(d=>{const b=W.b[d.id],lock=L<d.lvl,vc=d.col;
+    if(!b)return `<div class="pc v ydc" id="yd-${d.id}"><div class="vic" style="--vc:${lock?'#9a948c':vc}">${pic(lock?'lock':d.ic)}</div><div class="pb"><b>${d.name}</b><small class="muted">${d.note}</small><div class="ics">${d.rec?ic('rent',(d.role)+' '+Kc(d.wage*S.cpi)+'/mo'):ic('rent','Cashier '+Kc(YD_CASH*S.cpi)+'/mo')}${ic('value',Kc(d.cost*S.cpi))}</div><div class="row">${lock?`<span class="tag">Opens at level ${d.lvl}</span>`:`<button class="btn pri" data-a="ydbuild" data-x="${d.id}">Build ${Kc(d.cost*S.cpi)}</button>`}</div></div></div>`;
+    const macs=(d.mac||[]).map(m=>ydHas(b,m[0])?`<span class="tag on">${pic(m[2])}${m[1]}</span>`:`<button class="btn sm" data-a="ydmach" data-x="${d.id}:${m[0]}" title="${m[5]}">${pic(m[2])}${m[1]} ${Kc(m[3]*S.cpi)}</button>`).join('');
+    if(d.shop){const sh=b,slots=ydSlots(),on=Object.keys(sh.sh||{}).filter(g=>sh.sh[g]>0),rate=(sh.c||0)*2*ydMod('shop',sh,'till')+ydMod('shop',sh,'self');
+      return `<div class="pc v ydc" id="yd-shop"><div class="vic" style="--vc:#e0602b">${pic('shopping-cart')}</div><div class="pb"><b>Supermarket</b>
+      <div class="ics">${ic('people',`${Math.round(rate*60)} customers/hour`)}${ic('value',Kc(W.mo.sales)+' sold this month')}</div>
+      <div class="ydsh">${Array.from({length:slots},(_,i)=>{const g=on[i];return g?`<div class="ydslot">${pic(WG[g][1])}<small>${WG[g][0]}</small><b>${sh.sh[g]}</b><small class="muted">${Kc(wRet(g)*S.cpi)} each</small></div>`:'<div class="ydslot empty"><small class="muted">Empty shelf</small></div>'}).join('')}</div>
+      <div class="ydst"><span>${pic('user')}Cashiers <b>${sh.c||0}</b></span><button class="btn sm" data-a="ydfire" data-x="shop:c" ${sh.c?'':'disabled'} aria-label="Fewer cashiers">−</button><button class="btn sm" data-a="ydhire" data-x="shop:c">+ Hire ${Kc(YD_CASH*S.cpi)}/mo</button></div>
+      <div class="ydst"><span>${pic('users-four')}Restockers <b>${sh.r2||0}</b></span><button class="btn sm" data-a="ydfire" data-x="shop:r" ${sh.r2?'':'disabled'} aria-label="Fewer restockers">−</button><button class="btn sm" data-a="ydhire" data-x="shop:r">+ Hire ${Kc(YD_RST*S.cpi)}/mo</button></div>
+      <small class="muted">${sh.c||ydHas(sh,'self')?'Customers are served even when the game is closed.':'With no cashier, you serve 1 customer a minute yourself, only while the game is open.'} ${sh.r2?'Restockers refill shelves from the warehouse.':'Tap Fill shelves to stock up, or hire a restocker.'}</small>
+      <div class="row"><button class="btn pri" data-a="ydfill">${pic('cube')}Fill shelves</button></div>
+      <details><summary>Products to sell</summary><small class="muted">Crops that your factories need stay in the warehouse unless you switch them on here.</small><div class="ydchips">${Object.keys(WG).filter(g=>!YD_NOSHOP.includes(g)).map(g=>`<button class="chip ${ydOn(g)?'on':''}" data-a="ydon" data-x="${g}">${WG[g][0]}</button>`).join('')}</div></details>
+      <div class="ydmac">${macs}</div></div></div>`}
+    const st=b.L.some(l=>l.st==='run')?'Working':b.L.some(l=>l.st==='done')?'Ready':b.L.some(l=>l.st==='full')?'Warehouse full':b.L.some(l=>l.st==='idle')?'Needs inputs':'Idle';
+    return `<div class="pc v ydc" id="yd-${d.id}"><div class="vic" style="--vc:${vc}">${pic(d.ic)}</div><div class="pb"><div class="row"><b>${d.name}</b><span class="tag ${st==='Working'?'on':st==='Ready'?'new':''}">${st}</span></div>
+     <div class="ydchips">${d.rec.map((R,i)=>`<button class="chip ${b.r===i?'on':''}" data-a="ydrec" data-x="${d.id}:${i}">${pic(WG[R.o][1])}${WG[R.o][0]}<small>${R.i?Object.entries(R.i).map(([g,q])=>q+' '+WG[g][0].toLowerCase()).join(' + ')+' → ':''}${R.n+ydMod(d.id,b,'y')} crate${R.n+ydMod(d.id,b,'y')>1?'s':''} · ${Math.round(R.s/ydMod(d.id,b,'sp')/60*10)/10} min</small></button>`).join('')}</div>
+     ${b.L.map((l,i)=>`<div class="ydln"><div class="bar"><i data-ydp="${d.id}:${i}" style="width:${pct(l.st==='run'?clamp(l.t/(d.rec[l.r!=null?l.r:b.r].s/ydMod(d.id,b,'sp')),0,1):l.st==='done'||l.st==='full'?1:0)};background:${l.st==='full'?'var(--bad)':l.st==='idle'?'#c9a33a':'var(--gr)'}"></i></div><small data-ydt>${ydLineTxt(d.id,b,l)}</small></div>`).join('')}
+     ${b.L.some(l=>l.st==='done')?`<div class="row"><button class="btn pri" data-a="ydcol" data-x="${d.id}">${pic('check-circle')}Collect</button></div>`:!b.w&&(b.L[0].st==='off'||b.L[0].st==='idle')?`<div class="row"><button class="btn pri" data-a="ydrec" data-x="${d.id}:${b.r}">${pic('rocket-launch')}Start ${WG[d.rec[b.r].o][0].toLowerCase()}</button></div>`:''}
+     <div class="ydst"><span>${pic('user')}${d.role}s <b>${b.w}</b></span><button class="btn sm" data-a="ydfire" data-x="${d.id}" ${b.w?'':'disabled'} aria-label="Fewer workers">−</button><button class="btn sm" data-a="ydhire" data-x="${d.id}" ${b.w>=YD_MAXW?'disabled':''}>+ Hire ${Kc(d.wage*S.cpi)}/mo</button></div>
+     <small class="muted">${b.w?`${b.w} production line${b.w>1?'s':''} running on autopilot, day and night.`:'You run this yourself: start a batch, then come back and collect it. Hire a worker to automate it.'}</small>
+     <div class="ydmac">${macs}</div></div></div>`}).join('');
+  const whRows=stockRows.length?stockRows.map(g=>`<div class="ydwr"><span class="ydgi" style="--gc:${WG[g][3]}">${pic(WG[g][1])}</span><span>${WG[g][0]}</span><b class="num" data-yds="${g}">${W.st[g]||0}</b><small class="muted">${Kc(WG[g][2]*S.cpi)}</small><button class="btn sm" data-a="ydsell" data-x="${g}:10" ${W.st[g]?'':'disabled'}>Sell 10</button><button class="btn sm" data-a="ydsell" data-x="${g}:all" ${W.st[g]?'':'disabled'}>All</button></div>`).join(''):'<p class="muted" style="margin:0">Empty. Your harvests and products are stored here.</p>';
+  return `<div class="c3host yd3" id="ydhost"><button class="c3full" data-a="ydfull" aria-label="Full screen">${pic('frame-corners')}</button><span class="c3hint">Drag to turn · pinch to zoom · tap a building</span></div>
+  <div class="box ydsum"><div class="ics">${ic('people',ydWorkers()+' staff')}${ic('rent',Kc(ydCostMo())+'/mo wages and upkeep')}${ic('value','Sales this month <b id="ydSales">'+Kc(W.mo.sales)+'</b>')}${own?ic('profit',(est>=0?'+':'')+Kc(est)+'/mo autopilot profit'):''}</div>
+  <p class="muted" style="margin:0">Workers earn wages every month, even when they have nothing to do. Machines cost once, then a little upkeep. When people and machines do the work, the profit is passive income.</p></div>
+  <div class="box"><h2>Orders</h2><div class="ydord">${ordH}</div></div>
+  <div class="pgrid">${cards}</div>
+  <div class="box" id="yd-wh"><div class="row"><h2 style="margin:0">Warehouse</h2><span class="tag" id="ydUsed">${ydUsed()} / ${ydCap()}</span></div><div class="bar"><i style="width:${pct(clamp(ydUsed()/ydCap(),0,1))};background:${ydUsed()>=ydCap()?'var(--bad)':'var(--cu)'}"></i></div><div class="ydwh">${whRows}</div><div class="row"><button class="btn" data-a="ydwh">${pic('warehouse')}Bigger warehouse +150 · ${Kc(20000*((W.wh||0)+1)*S.cpi)}</button></div><small class="muted">Selling here pays the wholesale price. The supermarket pays 50% more, and orders pay 35% more.</small></div>`}
+
+/* ---------- 3D yard ---------- */
+let W3=null,W3full=false;
+const WDOOR={field:[6.2,0],coop:[3.6,2.6],mill:[-1.6,2.2],bakery:[-1.6,2.2],oilp:[-1.6,2.2],cannery:[-1.6,2.2],shop:[-3,4.2],mine:[1.4,4.5],smelter:[-2,3]};
+const WP={field:[-15,-3],coop:[-15,9],mill:[-6,-13],bakery:[2,-13],oilp:[10,-13],cannery:[18,-13],shop:[8,8],mine:[22,-3],smelter:[22,8],wh:[-2,0]};
+function w3Mat(c,o){const k=c+JSON.stringify(o||{});if(!W3.mats[k])W3.mats[k]=new W3.T.MeshStandardMaterial(Object.assign({color:c,roughness:.82,metalness:0,flatShading:true},o||{}));return W3.mats[k]}
+function y3b(g,w,h,d,c,x,y,z){const m=new W3.T.Mesh(new W3.T.BoxGeometry(w,h,d),typeof c==='string'?w3Mat(c):c);m.position.set(x||0,(y||0)+h/2,z||0);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+function y3c(g,rt,rb,h,c,x,y,z,seg){const m=new W3.T.Mesh(new W3.T.CylinderGeometry(rt,rb,h,seg||14),typeof c==='string'?w3Mat(c):c);m.position.set(x||0,(y||0)+h/2,z||0);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+function y3s(g,r,c,x,y,z,seg){const m=new W3.T.Mesh(new W3.T.SphereGeometry(r,seg||8,6),typeof c==='string'?w3Mat(c):c);m.position.set(x,y,z);m.castShadow=true;g.add(m);return m}
+function y3t(g,x,z,s){y3c(g,.12*s,.16*s,.9*s,'#7a5232',x,0,z,6);const m=new W3.T.Mesh(new W3.T.IcosahedronGeometry(.75*s,0),w3Mat(['#3f9b4f','#5bb35f','#2f8a45'][Math.floor(Math.abs(x*7+z*3))%3]));m.position.set(x,1.35*s,z);m.castShadow=true;g.add(m)}
+function y3l(text,col,bg,big){const T=W3.T,c=document.createElement('canvas'),x=c.getContext('2d');c.width=512;c.height=112;x.font=`bold ${big?46:40}px Inter,Arial,sans-serif`;const w=Math.min(500,x.measureText(text).width+48);x.fillStyle=bg||'rgba(255,255,255,.94)';x.beginPath();(x.roundRect?x.roundRect((512-w)/2,10,w,86,40):x.rect((512-w)/2,10,w,86));x.fill();x.fillStyle=col||'#2b2b2b';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,55,480);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false,transparent:true}));s.scale.set(10,2.2,1);s.renderOrder=10;return s}
+function y3p(shirt,hat){const g=new W3.T.Group(),b=new W3.T.Mesh(new W3.T.CapsuleGeometry(.2,.45,3,8),w3Mat(shirt));b.position.y=.58;b.castShadow=true;g.add(b);const h=y3s(g,.18,'#8d5a3b',0,1.18,0,10);if(hat){const ht=y3c(g,.2,.2,.12,hat,0,1.28,0,10);ht.castShadow=false}const lg1=y3b(g,.12,.35,.12,'#3b3b46',-.09,0,0),lg2=y3b(g,.12,.35,.12,'#3b3b46',.09,0,0);const cr=y3b(g,.42,.32,.42,'#c48a4a',0,1.45,0);cr.visible=false;g.userData={lg1,lg2,cr};return g}
+function w3Create(){const T=THREE,r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
+  const sc=new T.Scene();sc.background=new T.Color('#bfe3ff');sc.fog=new T.Fog('#cfe9ff',80,220);const cam=new T.PerspectiveCamera(42,1,.5,400);
+  sc.add(new T.HemisphereLight('#e8f5ff','#5f8a45',1.0));const sun=new T.DirectionalLight('#fff3dc',1.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sh=sun.shadow.camera;sh.left=-40;sh.right=40;sh.top=40;sh.bottom=-40;sh.near=1;sh.far=160;sun.shadow.bias=-.0008;sun.position.set(30,50,25);sc.add(sun);sc.add(new T.AmbientLight('#ffffff',.18));
+  W3={T,r,sc,cam,mats:{},dyn:null,sig:'',theta:.55,phi:.95,dist:54,tgt:54,idle:0,drag:null,pinch:null,clock:new T.Clock(),running:false,anim:{},coins:[],pops:[]};
+  w3Static();
+  const el=r.domElement;el.className='c3cv';el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);W3.drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId};W3.idle=0});
+  el.addEventListener('pointermove',e=>{const d=W3.drag;if(!d||d.id!==e.pointerId)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.moved+=Math.abs(dx)+Math.abs(dy);d.x=e.clientX;d.y=e.clientY;if(W3.pinch)return;W3.theta-=dx*.008;W3.phi=clamp(W3.phi-dy*.006,.4,1.35);W3.idle=0});
+  el.addEventListener('pointerup',e=>{const d=W3.drag;W3.drag=null;if(d&&d.moved<8)w3Tap(e)});
+  el.addEventListener('pointercancel',()=>{W3.drag=null});
+  el.addEventListener('wheel',e=>{e.preventDefault();W3.tgt=clamp(W3.tgt*(e.deltaY>0?1.1:.9),22,110);W3.idle=0},{passive:false});
+  el.addEventListener('touchstart',e=>{if(e.touches.length===2){W3.pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
+  el.addEventListener('touchmove',e=>{if(e.touches.length===2&&W3.pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);W3.tgt=clamp(W3.tgt*W3.pinch/d,22,110);W3.pinch=d;W3.idle=0}},{passive:true});
+  el.addEventListener('touchend',()=>{W3.pinch=null},{passive:true});
+  window.addEventListener('resize',()=>{if(W3&&W3.host&&W3.host.isConnected)w3Resize(W3.host)})}
+function w3Static(){const T=W3.T,g=new T.Group();W3.sc.add(g);
+  const gr=new T.Mesh(new T.CircleGeometry(300,48),w3Mat('#7fbf68'));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;g.add(gr);
+  const yard=y3b(g,62,.06,40,'#d9cdb8',3,0,-2);yard.castShadow=false;
+  const road=y3b(g,90,.05,5,'#4a4d52',3,.04,17);road.castShadow=false;for(let i=0;i<18;i++){const m=y3b(g,2,.02,.25,'#f5f5f5',-40+i*5,.09,17);m.castShadow=false}
+  for(let i=0;i<14;i++){y3b(g,.15,1,.15,'#8a6a3d',-28+i*4.5,0,-22.2)}y3b(g,60,.12,.1,'#8a6a3d',3,.8,-22.2);
+  for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,rr=44+Math.random()*50;y3t(g,Math.cos(a)*rr,Math.sin(a)*rr*.8-4,.8+Math.random()*.9)}
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,rr=160+Math.random()*40,h=10+Math.random()*14,hl=new T.Mesh(new T.ConeGeometry(30+Math.random()*20,h,7),w3Mat(['#6aa85b','#5e9a52','#79b267'][i%3]));hl.position.set(Math.cos(a)*rr,h/2-1,Math.sin(a)*rr);g.add(hl)}
+  // warehouse (always there)
+  const wh=new T.Group();wh.position.set(...[WP.wh[0],0,WP.wh[1]]);g.add(wh);y3b(wh,9,.2,6,'#bdb5a6',0,0,0);for(const[x,z]of[[-4.3,-2.8],[4.3,-2.8],[-4.3,2.8],[4.3,2.8]])y3b(wh,.3,3.6,.3,'#7d7d7d',x,0,z);y3b(wh,9.6,.25,6.6,'#9aa3ad',0,3.6,0);y3b(wh,9,3.4,.2,'#c9c3b5',0,.2,-2.9);
+  const crates=[];for(let i=0;i<30;i++){const c=y3b(wh,1,1,1,['#c48a4a','#b37a3c','#d39b58'][i%3],-3.4+(i%6)*1.35,.2+Math.floor(i/12)*1.02,-2+(Math.floor(i/6)%2)*1.4);c.visible=false;crates.push(c)}W3.crates=crates;
+  const wl=y3l('Warehouse');wl.position.set(0,5.2,0);wh.add(wl);W3.whLab=wl;wh.userData.bid='wh';W3.whG=wh;
+  // delivery truck
+  const tk=new T.Group();y3b(tk,2.6,1.6,1.4,'#f4efe6',-.5,.35,0);y3b(tk,1,1.2,1.4,'#1f86c7',1.35,.35,0);for(const[x,z]of[[-1.2,.7],[-1.2,-.7],[1.3,.7],[1.3,-.7]]){const w=new T.Mesh(new T.CylinderGeometry(.35,.35,.2,10),w3Mat('#222222'));w.rotation.x=Math.PI/2;w.position.set(x,.35,z);tk.add(w)}tk.position.set(-2,0,5);tk.rotation.y=0;g.add(tk);W3.truck=tk}
+function w3Resize(host){const w=host.clientWidth||340,h=Math.round(host.classList.contains('full')?window.innerHeight:Math.min(460,Math.max(300,w*.85)));W3.r.setSize(w,h,false);W3.r.domElement.style.width=w+'px';W3.r.domElement.style.height=h+'px';W3.cam.aspect=w/h;W3.cam.fov=w/h<.8?58:42;W3.cam.updateProjectionMatrix()}
+function w3Mount(host){if(!c3Load()||!webglOK())return false;try{if(!W3)w3Create();host.appendChild(W3.r.domElement);W3.host=host;host.classList.toggle('full',W3full);w3Resize(host);w3Sync(true);if(!W3.running){W3.running=true;W3.clock.getDelta();w3Loop()}return true}catch(e){console.warn(e);return false}}
+function w3Sig(){const W=ydS();return JSON.stringify([level()>=3,level()>=4,level()>=2,Object.entries(W.b).map(([id,b])=>[id,b.w,b.c,b.r2,b.m,b.r,(b.L||[]).map(l=>[l.r,l.st==='run'?'r':l.st])])])}
+function w3Sync(force){const s=w3Sig();if(s===W3.sig&&!force)return;if(s!==W3.sig){W3.sig=s;w3Build()}}
+function w3Build(){const T=W3.T,W=ydS();if(W3.dyn)W3.sc.remove(W3.dyn);const D=new T.Group();W3.dyn=D;W3.sc.add(D);W3.anim={spin:[],walk:[],smoke:[],plots:[],hens:[],carts:[],glow:[],cust:[],bob:[],tractor:null,conv:[]};const A=W3.anim,L=level();
+  for(const d of WB){const b=W.b[d.id],[px,pz]=WP[d.id],g=new T.Group();g.position.set(px,0,pz);g.userData.bid=d.id;D.add(g);
+    if(!b){const lock=L<d.lvl;y3b(g,7,.12,7,'#c9c0b0',0,0,0);for(const[x,z]of[[-3.3,-3.3],[3.3,-3.3],[-3.3,3.3],[3.3,3.3]])y3c(g,.08,.08,.8,lock?'#9a948c':'#e0602b',x,0,z,6);y3c(g,.07,.07,1.8,'#7a5232',0,0,2.6,6);y3b(g,1.8,1,.1,lock?'#9a948c':'#e0602b',0,1.3,2.6);const lb=y3l(lock?`${d.name} · level ${d.lvl}`:`Build ${d.name} · ${Kc(d.cost*S.cpi)}`,lock?'#6b645c':'#ffffff',lock?'rgba(255,255,255,.85)':'rgba(224,96,43,.95)');lb.position.set(0,3,0);g.add(lb);A.bob.push({m:lb,y:3,p:px});continue}
+    const active=b.L?b.L.some(l=>l.st==='run'):((b.c||0)+(ydHas(b,'self')?1:0))>0;
+    w3Model(d,b,g,active);
+    // status bubble
+    let st=null;if(b.L){if(b.L.some(l=>l.st==='done'))st=['Tap to collect!','#ffffff','rgba(18,137,90,.95)'];else if(b.L.some(l=>l.st==='full'))st=['Warehouse full','#ffffff','rgba(198,47,36,.95)'];else if(b.L.some(l=>l.st==='idle'))st=['Needs '+Object.keys(d.rec[b.r].i||{}).map(g=>WG[g][0].toLowerCase()).join(' + '),'#ffffff','rgba(201,138,0,.95)'];else if(!b.L.some(l=>l.st==='run'))st=['Tap to start','#2b2b2b','rgba(255,255,255,.95)']}
+    const top=d.id==='smelter'||d.id==='mine'?8:d.id==='field'?3.2:5.4;if(!d.shop){const nl=y3l(d.name);nl.position.set(0,top,0);g.add(nl)}
+    if(st){const sl=y3l(st[0],st[1],st[2],1);sl.position.set(0,top+2.3,0);g.add(sl);A.bob.push({m:sl,y:top+2.3,p:px})}
+    // workers walking between the building and the warehouse
+    const n=d.shop?(b.r2||0):Math.min(4,b.w||0),hat={field:'#f3c13a',coop:'#f3c13a',mine:'#ffb000',smelter:'#ffb000'}[d.id]||'#ffffff',shirt=d.shop?'#e0602b':{mine:'#2b6cb0',smelter:'#2b6cb0'}[d.id]||'#12895a';
+    for(let i=0;i<n;i++){const p=y3p(shirt,hat);D.add(p);const od=WDOOR[d.id]||[0,3],door=new T.Vector3(px+od[0],0,pz+od[1]),whd=new T.Vector3(WP.wh[0]+(i-1.5)*1.6,0,WP.wh[1]+3.6);A.walk.push({m:p,a:door,b:whd,sp:.16+i*.03,ph:i*1.7,on:d.shop?true:active})}
+    if(d.shop){for(let i=0;i<Math.min(3,b.c||0);i++){const p=y3p('#e0602b',null);p.position.set(px-2+i*2,0,pz+4.4);p.rotation.y=0;D.add(p);A.bob.push({m:p,y:0,p:i,sway:1})}
+      const nc=Math.min(9,2*(b.c||0)+(ydHas(b,'self')?2:0)+1);for(let i=0;i<nc;i++){const p=y3p(['#8a5cd6','#2b9ad6','#d1477a','#f3c13a','#5bb35f'][i%5],null);D.add(p);A.cust.push({m:p,a:new T.Vector3(px-10+i*2.6,0,17.2),b:new T.Vector3(px+(i%3-1)*1.2,0,pz+4.6),sp:.09+((i*37)%10)/100,ph:i*2.1})}}}
+  W3.lastSt=JSON.stringify(Object.entries(W.b).map(([id,b])=>b.L?b.L.map(l=>l.r):0))}
+function w3Smoke(g,x,y,z,col){const parts=[];for(let i=0;i<6;i++){const s=y3s(g,.35,new W3.T.MeshStandardMaterial({color:col||'#d8d8d8',transparent:true,opacity:.6,flatShading:true}),x,y,z,6);s.castShadow=false;parts.push(s)}W3.anim.smoke.push({parts,x,y,z})}
+function w3Model(d,b,g,active){const T=W3.T,A=W3.anim,id=d.id;
+  if(id==='field'){for(let i=0;i<4;i++){const ox=(i%2?2.6:-2.6),oz=(i<2?-2.6:2.6),pl=new T.Group();pl.position.set(ox,0,oz);g.add(pl);y3b(pl,4.6,.25,4.6,'#7a5733',0,0,0);for(let r=0;r<4;r++)y3b(pl,4.4,.08,.35,'#5e4327',0,.25,-1.6+r*1.07);
+      const l=b.L[i],R=l?d.rec[l.r!=null?l.r:b.r]:null,crop=new T.Group();crop.position.y=.3;pl.add(crop);
+      if(R){const k=R.o;for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=-1.8+c*.9,z=-1.6+r*1.07;if(k==='maize'||k==='wheat'){y3c(crop,.06,.08,1.6,k==='maize'?'#5bb35f':'#d9b25c',x,0,z,5);if(k==='maize')y3s(crop,.16,'#f3c13a',x+.12,1.05,z,6);else y3s(crop,.13,'#e8c070',x,1.6,z,5)}else if(k==='soya'){y3s(crop,.32,'#6fae45',x,.3,z,6)}else{y3s(crop,.34,'#4f9a3c',x,.34,z,6);y3s(crop,.13,'#e0442f',x+.2,.5,z+.15,6);y3s(crop,.12,'#e0442f',x-.18,.42,z-.1,6)}}}
+      A.plots.push({m:crop,i})}
+    for(const[x,z,w,dd]of[[0,-5.3,11,.12],[0,5.3,11,.12],[-5.5,0,.12,10.6]])y3b(g,w,.7,dd,'#b8895a',x,0,z);
+    if(ydHas(b,'tractor')){const tr=new T.Group();y3b(tr,1.6,.8,1.1,'#2f8a45',0,.5,0);y3b(tr,.7,.8,.9,'#2f8a45',-.4,1.3,0);y3c(tr,.08,.08,.8,'#333',.6,1.1,0,6);for(const[x,z,r]of[[-.5,.6,.55],[-.5,-.6,.55],[.6,.6,.35],[.6,-.6,.35]]){const w=new T.Mesh(new T.CylinderGeometry(r,r,.3,12),w3Mat('#222'));w.rotation.x=Math.PI/2;w.position.set(x,r,z);tr.add(w)}g.add(tr);A.tractor={m:tr,on:active}}
+    if(ydHas(b,'irrig')){y3c(g,.1,.1,1.8,'#9aa3ad',0,0,0,6);const sp=new T.Group();sp.position.set(0,1.8,0);y3b(sp,3,.08,.08,'#9aa3ad',0,0,0);g.add(sp);A.spin.push({m:sp,ry:2,on:active});const wt=y3c(g,.9,.9,1.6,'#1f86c7',-6.8,0,-3.5,14);}
+    return}
+  if(id==='coop'){y3b(g,5,1.8,3,'#f4efe6',0,0,-1);const rf=y3c(g,1.6,1.6,5.2,'#b83b2e',0,0,0,3);rf.rotation.z=Math.PI/2;rf.position.set(0,1.9,-1);rf.scale.set(1,1,.95);for(const[x,z,w,dd]of[[0,3.2,7,.08],[-3.5,1.1,.08,4.2],[3.5,1.1,.08,4.2]])y3b(g,w,.6,dd,'#b8895a',x,0,z);
+    const nh=active?8:4;for(let i=0;i<nh;i++){const h=new T.Group();y3s(h,.28,'#ffffff',0,.35,0,8);y3s(h,.15,'#ffffff',.25,.62,0,6);y3b(h,.1,.1,.05,'#e0442f',.3,.75,0);g.add(h);A.hens.push({m:h,cx:(i%4-1.5)*1.3,cz:1.3+(i>3?1:0),r:.5+Math.random()*.6,s:.6+Math.random(),p:i})}
+    if(ydHas(b,'feeder')){y3c(g,.8,.8,3.4,'#d0d0d0',3.2,0,-1.6,14);const cn=new T.Mesh(new T.ConeGeometry(.9,.8,14),w3Mat('#b83b2e'));cn.position.set(3.2,3.8,-1.6);g.add(cn)}
+    return}
+  if(id==='shop'){y3b(g,10,3.6,6,'#f4efe6',0,0,-.5);for(let i=0;i<10;i++){const aw=y3b(g,1,.18,1.4,i%2?'#ffffff':'#e0602b',-4.5+i,3.2,3);aw.rotation.x=.35}y3b(g,9,1.6,.08,w3Mat('#7fb7e6',{roughness:.2,metalness:.2,emissive:'#ffcf6b',emissiveIntensity:.15}),0,.4,2.52);y3b(g,2,2.3,.1,'#5a6b7a',0,0,2.55);const sg=y3l('SUPERMARKET','#ffffff','rgba(224,96,43,1)',1);sg.position.set(0,4.4,2.6);sg.scale.set(6,1.3,1);g.add(sg);
+    for(let i=0;i<5;i++)y3b(g,1.6,.04,3,'#f5f5f5',-6+i*3,0,6.8);
+    if(ydHas(b,'self')){for(let i=0;i<2;i++){y3b(g,.6,1.3,.5,'#2b9ad6',3.5+i*.9,0,3.6);y3b(g,.5,.35,.05,w3Mat('#9fe0ff',{emissive:'#4fc3f7',emissiveIntensity:.6}),3.5+i*.9,1.1,3.86)}}
+    return}
+  if(id==='mine'){const pit=new T.Mesh(new T.CylinderGeometry(3.4,1.2,1.2,18,1,true),w3Mat('#6a5f55',{side:T.DoubleSide}));pit.position.set(-1.5,-.5,0);g.add(pit);const pf=new T.Mesh(new T.CircleGeometry(1.2,18),w3Mat('#3d3530'));pf.rotation.x=-Math.PI/2;pf.position.set(-1.5,-1.05,0);g.add(pf);
+    for(let i=0;i<4;i++){const lg=y3b(g,.22,6.6,.22,'#3a3a3a',2.2+(i%2?.8:-.8),0,-2+(i<2?.8:-.8));lg.rotation.z=(i%2?-.1:.1)}y3b(g,2,.3,2,'#3a3a3a',2.2,6.4,-2);const wh=new T.Mesh(new T.TorusGeometry(.9,.12,6,20),w3Mat('#d0463a'));wh.position.set(2.2,7.3,-2);g.add(wh);A.spin.push({m:wh,rz:2.5,on:active});
+    for(const s of[-1,1])y3b(g,.1,.08,11,'#7d7d7d',.2+s*.45,0,5.5);
+    for(let i=0;i<3;i++){const c=new T.Group();y3b(c,1.2,.7,1.4,'#8a8f96',0,.25,0);y3b(c,1,.3,1.2,'#a0683f',0,.95,0);g.add(c);A.carts.push({m:c,ph:i/3,on:active})}
+    const ps=new T.Mesh(new T.ConeGeometry(1.4,1.3,8),w3Mat('#a0683f'));ps.position.set(-2.4,.65,3.2);g.add(ps);
+    if(ydHas(b,'drill')){y3c(g,.15,.15,4,'#f3c13a',-4,0,-2.5,6);const bit=new T.Group();bit.position.set(-4,4,-2.5);y3b(bit,1.6,.2,.2,'#f3c13a',0,0,0);g.add(bit);A.spin.push({m:bit,ry:5,on:active});y3b(g,1.6,1,1.2,'#f3c13a',-4,0,-1)}
+    if(ydHas(b,'ortruck')){const t2=new T.Group();y3b(t2,2,1,1.2,'#f3c13a',-.3,.4,0);y3b(t2,.8,1,1.2,'#f3c13a',1.2,.4,0);g.add(t2);t2.position.set(-4.5,0,4);A.bob.push({m:t2,y:0,p:3,rock:1})}
+    return}
+  if(id==='smelter'){y3b(g,6,4.2,4,'#9aa3ad',0,0,-.5);y3b(g,6.2,.3,4.2,'#6f7780',0,4.2,-.5);for(const x of[-1.8,1.6]){y3c(g,.45,.55,7.5,'#c9c9c9',x,4.2,-1.6,10);y3c(g,.5,.5,.5,'#d0463a',x,10.8,-1.6,10);if(active)w3Smoke(g,x,11.6,-1.6,'#bfbfbf')}
+    const gl=y3b(g,2,1.4,.1,new T.MeshStandardMaterial({color:'#ff7a1a',emissive:'#ff5a00',emissiveIntensity:active?1.2:.1}),0,.5,1.55);A.glow.push({m:gl,on:active});
+    for(let i=0;i<Math.min(6,(ydS().st.copper||0));i++)y3b(g,1.2,.12,.9,w3Mat('#d2783c',{metalness:.5,roughness:.3}),2.6,i*.13,2.6);
+    if(ydHas(b,'furnace')){const f=y3c(g,1,1,2.2,'#5a5f66',-3.8,0,1.6,14);const ring=new T.Mesh(new T.TorusGeometry(1.05,.1,6,18),new T.MeshStandardMaterial({color:'#ff7a1a',emissive:'#ff5a00',emissiveIntensity:active?1:.1}));ring.rotation.x=Math.PI/2;ring.position.set(-3.8,1.4,1.6);g.add(ring);A.glow.push({m:ring,on:active})}
+    return}
+  // factories: mill, bakery, oil press, cannery
+  const col={mill:'#e7dcc8',bakery:'#c96d4a',oilp:'#f2d27a',cannery:'#e8a090'}[id],roof={mill:'#8a6a3d',bakery:'#7a3f2a',oilp:'#b08a2e',cannery:'#9b4b3c'}[id];
+  y3b(g,6,3,4,col,0,0,-.8);for(let i=0;i<4;i++){const r=y3b(g,1.6,.6,4.2,roof,-2.25+i*1.5,3,-.8);r.rotation.z=.32}y3b(g,1.6,2,.1,'#5a4a3a',-1.6,0,1.25);y3b(g,2.2,.7,.08,w3Mat('#7fb7e6',{roughness:.2,emissive:'#ffcf6b',emissiveIntensity:active?.5:0}),1.2,1.4,1.25);
+  y3c(g,.35,.42,5.2,'#e8e8e8',2.3,0,-2.2,10);y3c(g,.37,.37,.4,'#d0463a',2.3,4.4,-2.2,10);if(active)w3Smoke(g,2.3,5.6,-2.2);
+  if(id==='mill'){y3c(g,1,1,4.2,'#dadada',-3.8,0,-1.6,14);const cn=new T.Mesh(new T.ConeGeometry(1.1,.9,14),w3Mat('#8a6a3d'));cn.position.set(-3.8,4.65,-1.6);g.add(cn);const wh=new T.Group();wh.position.set(0,2.2,1.35);for(let i=0;i<4;i++){const bl=y3b(wh,.35,2.4,.08,'#f4efe6',0,-1.2,0);bl.position.set(0,0,0);bl.geometry.translate(0,1.2,0);bl.rotation.z=i*Math.PI/2}y3s(wh,.25,'#8a6a3d',0,0,.05,8);g.add(wh);A.spin.push({m:wh,rz:-1.6,on:active})}
+  if(id==='oilp'){for(let i=0;i<3;i++){y3c(g,.8,.8,2.6,'#f3c13a',-3.9,0,-2+i*1.8,14)}y3c(g,.1,.1,3.4,'#9aa3ad',-3.2,2.4,0,6).rotation.x=Math.PI/2}
+  if(id==='cannery'){for(let i=0;i<4;i++)y3c(g,.25,.25,.5,'#c0392b',-3.6+i*.6,0,1.9,10)}
+  if(id==='bakery'){const gl=y3b(g,1,.6,.08,new T.MeshStandardMaterial({color:'#ff9a3a',emissive:'#ff7a1a',emissiveIntensity:active?1:.05}),1.2,.4,1.27);A.glow.push({m:gl,on:active})}
+  const mk=(d.mac||[])[0];if(mk&&ydHas(b,mk[0])){y3b(g,6,.5,.9,'#4a4d52',0,0,2.4);const gc=new T.Group();g.add(gc);const boxes=[];for(let i=0;i<5;i++){boxes.push(y3b(gc,.5,.4,.5,WG[d.rec[b.r].o][3],0,.5,2.4))}A.conv.push({boxes,on:active});const gear=new T.Mesh(new T.TorusGeometry(.5,.14,6,10),w3Mat('#6f7780'));gear.position.set(3.2,1.2,2.4);g.add(gear);A.spin.push({m:gear,rz:3,on:active})}}
+function w3Loop(){if(!W3||!W3.host||!W3.host.isConnected){if(W3)W3.running=false;return}requestAnimationFrame(w3Loop);if(document.hidden)return;const T=W3.T,dt=Math.min(.05,W3.clock.getDelta()),t=W3.clock.elapsedTime,A=W3.anim,W=ydS();W3.idle+=dt;
+  try{w3Sync(false)}catch(e){console.warn(e)}
+  if(W3.idle>6&&!W3.drag)W3.theta+=dt*.05;W3.dist+=(W3.tgt-W3.dist)*Math.min(1,dt*6);const c=W3.cam,tx=3,tz=-1;c.position.set(tx+W3.dist*Math.sin(W3.phi)*Math.sin(W3.theta),W3.dist*Math.cos(W3.phi),tz+W3.dist*Math.sin(W3.phi)*Math.cos(W3.theta));c.lookAt(tx,0,tz);
+  // crops grow with each line's progress
+  const fb=W.b.field;A.plots.forEach(p=>{const l=fb&&fb.L[p.i];let f=0;if(l){if(l.st==='run'){const R=WBo('field').rec[l.r!=null?l.r:fb.r];f=clamp(l.t/(R.s/ydMod('field',fb,'sp')),0,1)}else if(l.st==='done'||l.st==='full')f=1}p.m.visible=f>0.01;const s=.15+.85*f;p.m.scale.set(1,s,1);if(f>=1)p.m.position.y=.3+Math.abs(Math.sin(t*3+p.i))*.04});
+  A.spin.forEach(s=>{if(!s.on)return;if(s.ry)s.m.rotation.y+=dt*s.ry;if(s.rz)s.m.rotation.z+=dt*s.rz});
+  A.bob.forEach(b=>{if(b.sway){b.m.rotation.y=Math.sin(t*1.5+b.p)*.5;return}if(b.rock){b.m.position.x=-4.5+Math.sin(t*.4+b.p)*2;return}b.m.position.y=b.y+Math.sin(t*2.5+b.p)*.18});
+  A.smoke.forEach(s=>s.parts.forEach((p,i)=>{const u=(t*.35+i/6)%1;p.position.set(s.x+Math.sin(u*6+i)*.4*u,s.y+u*4,s.z+u*.8);const k=.4+u*1.6;p.scale.set(k,k,k);p.material.opacity=.55*(1-u)}));
+  const walk=(o,u,dir)=>{const m=o.m;m.position.lerpVectors(o.a,o.b,u);const v=new T.Vector3().subVectors(o.b,o.a).multiplyScalar(dir);m.rotation.y=Math.atan2(v.x,v.z);const sw=Math.sin(t*9+o.ph)*.35;m.userData.lg1.rotation.x=sw;m.userData.lg2.rotation.x=-sw;m.children[0].position.y=.58+Math.abs(Math.sin(t*9+o.ph))*.05};
+  A.walk.forEach(o=>{if(!o.on){o.m.position.copy(o.a);o.m.position.x+=Math.sin(o.ph)*1.2;o.m.rotation.y=Math.sin(t*.8+o.ph);o.m.userData.cr.visible=false;return}const ph=(t*o.sp+o.ph/6.28)%1,u=ph<.5?ph*2:2-ph*2;walk(o,u,ph<.5?1:-1);o.m.userData.cr.visible=ph<.5});
+  A.cust.forEach(o=>{const ph=(t*o.sp+o.ph/6.28)%1,u=ph<.45?ph/.45:ph<.55?1:(1-ph)/.45;walk(o,u,ph<.5?1:-1);o.m.visible=!(ph>.47&&ph<.53);o.m.userData.cr.visible=false});
+  A.hens.forEach(h=>{const a=t*h.s+h.p;h.m.position.set(h.cx+Math.cos(a)*h.r,Math.abs(Math.sin(t*6+h.p))*.08,h.cz+Math.sin(a)*h.r*.6);h.m.rotation.y=-a});
+  if(A.tractor){const tr=A.tractor;if(tr.on){const u=(t*.07)%1,lane=Math.floor(u*4),f=(u*4)%1,dir=lane%2?-1:1;tr.m.position.set(-4.6+(dir>0?f:1-f)*9.2,.25,-3.6+lane*2.4);tr.m.rotation.y=dir>0?0:Math.PI}else tr.m.position.set(6.2,.25,4.6)}
+  A.carts.forEach(cr=>{const u=cr.on?(t*.06+cr.ph)%1:cr.ph;cr.m.position.set(.2,.1,-.5+u*11);cr.m.visible=u<.95});
+  A.glow.forEach(gl=>{if(gl.on)gl.m.material.emissiveIntensity=.9+Math.sin(t*4)*.35});
+  A.conv.forEach(cv=>cv.boxes.forEach((bx,i)=>{const u=cv.on?((t*.25+i/5)%1):i/5;bx.position.x=-2.8+u*5.6}));
+  // warehouse crates and label
+  const used=ydUsed(),cap=ydCap(),nc=Math.round(30*clamp(used/cap,0,1));W3.crates.forEach((cr,i)=>cr.visible=i<nc);const lt=`Warehouse ${used}/${cap}`;if(W3.whTxt!==lt){W3.whTxt=lt;const g=W3.whG,old=W3.whLab;g.remove(old);old.material.map.dispose();old.material.dispose();const nl=y3l(lt,used>=cap?'#c62f24':'#2b2b2b');nl.position.set(0,5.2,0);g.add(nl);W3.whLab=nl}
+  // delivery truck drives off with an order
+  if(W.truck){W3.truckT=0;W.truck=0}if(W3.truckT!=null){W3.truckT+=dt;const k=W3.truckT,tk=W3.truck;if(k<1.5){tk.position.set(-2,0,5+k/1.5*12);tk.rotation.y=-Math.PI/2}else if(k<6){tk.position.set(-2+(k-1.5)*14,0,17);tk.rotation.y=0}else if(k<7){tk.visible=false}else{tk.visible=true;tk.position.set(-2,0,5);tk.rotation.y=0;W3.truckT=null}}
+  // coins pop over the supermarket on each sale
+  while(ydFx.length){ydFx.shift();if(!W.b.shop||W3.coins.length>10)continue;const cn=new T.Mesh(new T.CylinderGeometry(.45,.45,.1,16),w3Mat('#ffcc33',{metalness:.2,roughness:.35,emissive:'#b07d00',emissiveIntensity:.5}));cn.rotation.x=Math.PI/2;cn.position.set(WP.shop[0]+(Math.random()*4-2),4,WP.shop[1]+2);W3.sc.add(cn);W3.coins.push({m:cn,t:0})}
+  W3.coins=W3.coins.filter(c=>{c.t+=dt;c.m.position.y+=dt*2.2;c.m.rotation.z+=dt*6;if(c.t>1.4){W3.sc.remove(c.m);return false}return true});
+  W3.pops=W3.pops.filter(p=>{p.t+=dt;p.m.position.y+=dt*1.6;p.m.material.opacity=1-p.t/1.6;if(p.t>1.6){W3.sc.remove(p.m);return false}return true});
+  W3.r.render(W3.sc,c)}
+function w3Pop(id,txt){if(!W3||!W3.host||!W3.host.isConnected)return;const p=WP[id];if(!p)return;const s=y3l(txt,'#12895a');s.material.opacity=1;s.position.set(p[0],6,p[1]);s.scale.set(4.5,1,1);W3.sc.add(s);W3.pops.push({m:s,t:0})}
+function w3Tap(e){const T=W3.T,bb=W3.r.domElement.getBoundingClientRect(),p=new T.Vector2((e.clientX-bb.left)/bb.width*2-1,-(e.clientY-bb.top)/bb.height*2+1),rc=new T.Raycaster();rc.setFromCamera(p,W3.cam);const hits=rc.intersectObjects([W3.dyn,W3.whG],true);
+  for(const h of hits){let o=h.object;while(o&&!(o.userData&&o.userData.bid))o=o.parent;if(!o)continue;const id=o.userData.bid,W=ydS(),b=W.b[id];snd('tap');
+    if(W3full){W3full=false;document.body.classList.remove('c3lock');W3.host.classList.remove('full');w3Resize(W3.host)}
+    if(b&&b.L&&b.L.some(l=>l.st==='done')){ydCollect(id);return}
+    if(b&&b.L&&!b.w&&b.L[0].st==='off'){if(ydStart(id,b.L[0])){w3Pop(id,'Started');save();render()}else{toast('Not enough inputs in the warehouse');ydAct('ydgo',id)}return}
+    if(id==='wh'){const e2=$('#yd-wh');e2&&e2.scrollIntoView({behavior:'smooth',block:'center'});return}
+    setTimeout(()=>ydAct('ydgo',id),50);return}}
+
 window.addEventListener('hashchange',()=>{route();try{const v=$('#view');if(v.getBoundingClientRect().top<0)v.scrollIntoView()}catch(e){}});
 
 /* ---------- start ---------- */
