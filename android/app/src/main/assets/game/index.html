@@ -2785,7 +2785,8 @@ function yearReport(){const y=S.yr;if(!y||!y.n)return;const nw=netWorth(),g=(nw-
 /* real numbers panel */
 /* ---------- real-life economy (Zambia, late 2026) ---------- */
 const RY={house:.06,flats:.08,shop:.09,office:.09,ware:.10,comm:.09};
-const pPrice=t=>S&&S.real&&t.rent?Math.max(t.price,t.rent*12/(RY[t.kind]||.08)):t.price;
+const RYID={"ndolashop": 0.1, "strip": 0.1, "office": 0.11, "warehouse": 0.12, "guesthouse": 0.09};
+const pPrice=t=>S&&S.real&&t.rent?Math.max(t.price,t.rent*12/(RYID[t.id]||RY[t.kind]||.08)):t.price;
 const bOf=d=>d.B*(S&&S.real?1.8:1);
 const VTARGET={momo:.35,shop:.30,tents:.40,poultry:.35,fish:.30,solar:.30,bus:.30,carwash:.40,salon:.40,cafe:.25,itshop:.35,hardware:.22,pharmacy:.22,lodge:.15,truck:.25};
 const vExp=t=>S&&S.real&&VTARGET[t.id]!=null?Math.max(t.exp,t.rev-VTARGET[t.id]*t.cost/12):t.exp;
