@@ -2591,7 +2591,7 @@ function iCoachBox(id){const c=iCoach(id);if(!c)return '';const {f,P,cheap,best,
   if((f.util||0)>.97&&P<cheap*.97&&!f.mgr)tip=`You are sold out and ${pct(1-P/cheap)} cheaper than every rival. A higher price would earn more.`;
   else if((f.util||0)<.8)tip=`You only sold ${pct(f.util||0)} of what you can make. Fixed costs are spread thin.`;
   else if(c.margin<.08)tip=`Your margin is only ${pct(c.margin)}: most of the money goes on costs.`;
-  else if(exGain>0)tip='The market has room: expanding would add profit.';else tip='This business is in good shape. Ask what to do next.';
+  else if(exGain>0&&c.exCost<=Math.max(0,S.cash-moCost()))tip=`The market has room and you can afford to expand (${Kc(c.exCost)}).`;else tip='Ask “How do I earn more here?” for moves you can make with the cash you have.';
   return `<div class="icoach"><div class="row" style="flex-wrap:nowrap">${pic('chalkboard-teacher')}<span style="flex:1"><b>Mentor:</b> ${tip}</span></div><div class="iqs">${IQ.map(([k,l])=>`<button data-a="iask" data-x="${id}|${k}">${l}</button>`).join('')}</div></div>`}
 
 /* ---------- profit plan engine + paid consultants ---------- */
