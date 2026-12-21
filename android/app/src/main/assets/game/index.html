@@ -1408,6 +1408,7 @@ const qBond={h:'Buying a government bond',q:'This bond pays 18% a year. If infla
 /* ---------- wealth: net worth, statistics, valuations, advice ---------- */
 function wAssets(){const A=[];
   A.push({n:'Cash in the bank',k:'cash',v:S.cash,inc:S.cash>0?0:0,how:'Your current balance.'});
+  if((S.efund||0)>0)A.push({n:'Emergency fund',k:'cash',v:S.efund,inc:S.efund*EF_RATE/12,how:`Separate savings for emergencies, earning ${(EF_RATE*100).toFixed(0)}% a year. You can withdraw it any time.`});
   S.props.forEach(p=>{const t=PT(p),net=t.rent?p.rent*(.6+.4*p.cond)*(1-t.vac*.7)*.9-t.maint*S.cpi:-t.maint*S.cpi;A.push({n:pname(p),k:'prop',v:p.value,inc:net,how:`Market value. Grows about ${Math.round((Math.pow(1+(t.grow||.004),12)-1)*100)}% a year; condition ${pct(p.cond)}.`})});
   ORDER.forEach(id=>{const f=player(id);if(f)A.push({n:IND[id].name,k:'ind',v:assetVal(f,id),inc:f.profit||0,how:`Plant value: capacity ${f.cap} ${IND[id].unit}/mo at today’s build cost, less 20% wear.`})});
   (S.ven||[]).forEach(v=>{const t=VT(v.t);if(t)A.push({n:t.name,k:'ven',v:v.value,inc:v.last||0,how:'Equipment and goodwill; loses about 1% a month unless it grows.'})});
@@ -1417,7 +1418,7 @@ function wAssets(){const A=[];
   if(S.chil){const c=S.chil,v=(c.got?(c.paid-c.n):c.paid)*c.amt;if(v)A.push({n:'Chilimba savings',k:'inv',v,inc:0,how:'What you have paid in minus what you have received.'})}
   (S.lux||[]).forEach(x=>{const t=LT(x.t);if(t&&x.value)A.push({n:t.name,k:'lux',v:x.value,inc:((t.inc||0)-luxUp(t))*S.cpi,how:t.dep>0?`Resale value; loses about ${Math.round(t.dep*1200)/1}% a year.`:'Resale value.'})});
   return A}
-const WK={cash:['Cash','#2f9e6b','bank'],prop:['Property','#c8612a','house-line'],ind:['Industries','#6d5bd0','factory'],ven:['Small businesses','#1f86c7','storefront'],inv:['Investments','#b08a2e','piggy-bank'],lux:['Luxuries','#d1478a','crown']};
+const WK={cash:['Cash and emergency fund','#2f9e6b','bank'],prop:['Property','#c8612a','house-line'],ind:['Industries','#6d5bd0','factory'],ven:['Small businesses','#1f86c7','storefront'],inv:['Investments','#b08a2e','piggy-bank'],lux:['Luxuries','#d1478a','crown']};
 function vWealth(){const A=wAssets(),D=debt(),nw=netWorth(),tot=sum(A.filter(a=>a.v>0).map(a=>a.v))||1,H=S.hist||[],prev=H.length>1?H[H.length-2].nw:null,yr=H.length>12?H[H.length-13].nw:(H[0]?H[0].nw:null);
   const byK=Object.keys(WK).map(k=>[k,sum(A.filter(a=>a.k===k).map(a=>Math.max(0,a.v)))]).filter(x=>x[1]>0);
   const R=estBreak(),inc=R.filter(r=>r[1]>0),exp=R.filter(r=>r[1]<0),ti=sum(inc.map(r=>r[1])),te=-sum(exp.map(r=>r[1])),net=ti-te,sr=ti>0?net/ti:0,pasI=sum(inc.filter(r=>r[2]).map(r=>r[1])),earnI=ti-pasI;
