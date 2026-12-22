@@ -82,8 +82,8 @@ android {
         applicationId "com.pulsarion.trustsempire"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode((project.findProperty("vc") ?: "1").toString().toInteger())
+        versionName "1.0.${project.findProperty("vc") ?: "1"}"
     }
     signingConfigs {
         debug {

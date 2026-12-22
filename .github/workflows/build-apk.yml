@@ -30,7 +30,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon -Pvc=${{ github.run_number }}
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk MyBillionaireEmpire.apk
