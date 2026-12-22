@@ -1415,7 +1415,7 @@ function moneyMonth(L){
   L.invInc+=S.fd*fdRate()/12;
   S.bonds=S.bonds.filter(b=>{L.invInc+=b.amt*BONDR()/12;if(S.month>=b.mat){L.capIn+=b.amt;L.notes.push(`Your ${K(b.amt)} government bond matured. The money is back in cash.`);return false}return true});
   if(S.chil){const c=S.chil;L.capOut+=c.amt;c.paid++;if(c.paid===c.turn){L.capIn+=c.amt*c.n;c.got=true;L.notes.push(`Your chilimba turn came: the group paid you ${K(c.amt*c.n)}.`)}if(c.paid>=c.n){S.chil=null;L.notes.push('Your chilimba cycle is complete.')}}
-  S.lux.forEach(x=>{const t=LT(x.t);const u=luxUp(t)*S.cpi;L.lux+=u;if(t.give)S.given=(S.given||0)+u;if(t.inc)L.luxInc+=t.inc*S.cpi*(.8+rnd()*.4);if(t.dep)x.value*=1-t.dep;S.well+=t.joy/6});
+  S.lux.forEach(x=>{const t=LT(x.t);const u=luxUp(t)*S.cpi;L.lux+=u;if(t.give)S.given=(S.given||0)+u;if(t.inc)L.luxInc+=t.inc*S.cpi*(.8+rnd()*.4);if(t.dep)x.value*=1-t.dep;S.well+=t.tithe?10:t.joy/6});
   L.lux+=STYLE[S.style][1]*S.cpi;S.well+=STYLE[S.style][2];
 }
 const qVen=t=>t.grow?{h:`Building a ${t.name.toLowerCase()}`,q:'This app earns very little at first. Why might it still be worth building?',o:['Its income can keep growing while its costs stay low','It pays the most from day one','Apps never fail','The government buys every app'],w:'Digital products cost little to serve each extra customer, so income can grow much faster than costs. Most apps still never take off, so keep the bet small.'}
@@ -2080,7 +2080,7 @@ LUX.push(
 CARDS.leisure={t:'Enjoy life, wisely',adv:'mentor',b:'Rest and fun keep your energy up, and a burnt-out owner makes bad decisions. Pay for leisure from income, not from savings or loans. Some leisure assets can pay for themselves: a holiday cottage or boat you rent out when you are not using it earns income, while art and land can grow in value.',
   q:{q:'Which leisure asset is most likely to help your cash flow?',o:['A holiday cottage you rent out when you are away','A new SUV','A designer wardrobe','A big-screen TV'],a:0,w:'If others pay to use it, a leisure asset can cover its own upkeep.'}};
 TRACKS.find(t=>t[0]==='Earning and spending')[1].push('leisure');LORDER.length=0;LORDER.push(...TRACKS.flatMap(t=>t[1]));GO.leisure='bank';
-function luxCards(cat){return LUX.filter(t=>t.cat===cat).map((t,i)=>{const cost=t.cost*S.cpi,has1=!t.once&&S.lux.some(x=>x.t===t.id);return `<div class="pc v"><div class="vic" style="--vc:${VCOL[(i+(cat==='act'?2:6))%10]}">${pic(t.ic)}</div><div class="pb"><b>${t.name}</b><div class="ics">${cost?ic('value',Kc(cost)):''}${t.tithe?ic('rent','10% of income'):t.up?ic('rent','−'+Kc(t.up*S.cpi)+'/mo'):''}${t.inc?ic('profit','+'+Kc(t.inc*S.cpi)+'/mo rent'):''}${t.dep<0?ic('up','grows in value'):''}${ic('up','+'+t.joy+' energy')}</div><div class="row">${has1?'<span class="tag ok">Owned</span>':`<button class="btn pri" data-a="lbuy" data-x="${t.id}" ${S.cash<cost?'disabled':''}>${t.give?(t.monthly?'Start giving':'Give'):t.monthly?'Join':t.once?'Book':'Buy'}${cost?' '+Kc(cost):''}</button>`}</div></div></div>`}).join('')}
+function luxCards(cat){return LUX.filter(t=>t.cat===cat).map((t,i)=>{const cost=t.cost*S.cpi,has1=!t.once&&S.lux.some(x=>x.t===t.id);return `<div class="pc v"><div class="vic" style="--vc:${VCOL[(i+(cat==='act'?2:6))%10]}">${pic(t.ic)}</div><div class="pb"><b>${t.name}</b><div class="ics">${cost?ic('value',Kc(cost)):''}${t.tithe?ic('rent','10% of income'):t.up?ic('rent','−'+Kc(t.up*S.cpi)+'/mo'):''}${t.inc?ic('profit','+'+Kc(t.inc*S.cpi)+'/mo rent'):''}${t.dep<0?ic('up','grows in value'):''}${ic('up','+'+t.joy+' energy'+(t.tithe?' every month':''))}</div><div class="row">${has1?'<span class="tag ok">Owned</span>':`<button class="btn pri" data-a="lbuy" data-x="${t.id}" ${S.cash<cost?'disabled':''}>${t.give?(t.monthly?'Start giving':'Give'):t.monthly?'Join':t.once?'Book':'Buy'}${cost?' '+Kc(cost):''}</button>`}</div></div></div>`}).join('')}
 function estBreak(){const R=[],add=(l,v,p)=>{if(Math.abs(v)>=1)R.push([l,v,p])};
   add('Salary',S.job?S.salary:0,0);
   let rent=0;S.props.forEach(p=>{const t=PT(p);rent-=t.maint*S.cpi;if(t.rent)rent+=p.rent*(.6+.4*p.cond)*(1-t.vac*.7)*.9});add('Rent',rent,1);
@@ -2120,7 +2120,7 @@ LUX.push(
  {id:'build',name:'Place of worship building fund',ic:'church',cost:25000,joy:8,once:true,cat:'give',give:true},
  {id:'sponsor',name:'Sponsor a student’s school fees',ic:'student',cost:0,up:1500,joy:2,monthly:true,cat:'give',give:true},
  {id:'feeding',name:'Support a feeding programme',ic:'bowl-food',cost:0,up:2000,joy:2,monthly:true,cat:'give',give:true},
- {id:'tithe',name:'Tithe or religious giving (10% of income)',ic:'hands-praying',cost:0,up:0,tithe:true,joy:3,monthly:true,cat:'give',give:true});
+ {id:'tithe',name:'Tithe or religious giving (10% of income)',ic:'hands-praying',cost:0,up:0,tithe:true,joy:10,monthly:true,cat:'give',give:true});
 const titheAmt=()=>.1*Math.max(0,(S.job?S.salary:0)+(S.last?Math.max(0,S.last.passive||0):0));
 const luxUp=t=>t.tithe?titheAmt()/S.cpi:(t.up||0);
 const qGive={h:'Giving',q:'How do generous people keep their giving going for years?',o:['They give a planned share of income every month','They borrow so they can give more','They give whatever is asked, every time','They wait until they are rich'],w:'Planned, regular giving from income is sustainable. Giving from loans or emergency savings puts your own family at risk.'};
