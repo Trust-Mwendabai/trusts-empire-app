@@ -500,7 +500,15 @@ body.newbie .adv{display:none}
 .cbx{margin:10px 0;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #efe8de}.cbx summary{cursor:pointer;display:block}.cbx summary small{display:block;font-weight:500}.cbr{padding:8px 0;border-top:1px solid #f0e9df}.cbr small{display:block}.cbr ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
 .cht{font-size:11px;fill:var(--mut,currentColor);opacity:.85;font-variant-numeric:tabular-nums}.cht.b{font-weight:700;opacity:1;fill:var(--ink)}.ctip{fill:#fff;stroke:var(--line)}#chart{touch-action:pan-y}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(() => {
+  var _a;
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+    let i = 0, p = c;
+    while (p = p.previousElementSibling) i += p.colSpan;
+    c.dataset.l = ((_a = c.closest("table").rows[0].cells[i]) == null ? void 0 : _a.textContent) || "";
+  }
+}).observe(document, { childList: true, subtree: true });
+</script>
 <div id="modal" class="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" aria-live="polite"></div>
 
@@ -4730,7 +4738,7 @@ Can you beat me?`;
     return flipsBox2() + ins + bar + `<div class="pgrid" data-pg="ven-${vFilt}-${vSort}" data-per="5">${vFilt === "all" ? create : ""}${list.map(({ t, i }) => {
       const own = S.ven.filter((v) => v.t === t.id), lk = level() < t.lvl, cost = t.cost * S.cpi, net = venNet(t), lv = S.vlvl[t.id] || 0;
       return `<div class="pc v"><div class="vic" style="--vc:${VCOL[i % 10]}">${pic(t.ic)}</div><div class="pb"><div class="row"><b>${esc(t.name)}</b>${own.length ? `<span class="tag ok">× ${own.length}</span>` : ""}${lv ? `<span class="tag">Level ${lv}</span>` : ""}${t.custom ? '<span class="tag new">Yours</span>' : ""}</div>
-   <div class="ics">${ic("value", Kc(cost))}${t.grow ? ic("up", "grows monthly") : ic("rent", Kc(net) + "/mo") + ic("time", Math.round(venPay(t)) + " mo payback")}</div>
+   <div class="ics">${ic("value", Kc(cost))}${t.grow ? ic("up", "grows monthly") : ic("rent", Kc(venAfterTax(t)) + "/mo after tax") + ic("time", venAfterTax(t) > 0 ? Math.round(cost / venAfterTax(t)) + " mo payback" : "Never pays back")}</div>
    <small class="bd">${t.grow ? `Starts near ${Kc(t.rev * S.cpi)}/mo and grows about 12% a month` : `${Kc(t.rev * S.cpi)} sales − ${Kc(vExp(t) * S.cpi)} costs = ${Kc(net)} · minus 5% turnover tax = ${Kc(venAfterTax(t))}/mo`}</small>
    ${own.length && !t.grow ? `<small class="bd" style="color:var(--cu)">You own ${own.length}. A new branch opens in a less busy spot: expect about ${pct(vNew(t.id))} of a first one’s sales.</small>` : ""}
    ${PERK[t.id] ? `<small class="perk">${pic("crown")}${PERK[t.id]}</small>` : ""}
